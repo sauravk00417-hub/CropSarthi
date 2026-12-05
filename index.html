@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#164e3b">
+    <title>Bihar Crop Helper</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Bihar Crop Helper home">
+        <span class="brand-mark" aria-hidden="true">🌾</span>
+        <span>Bihar Crop Helper</span>
+      </a>
+      <span class="status-badge" id="network-status" role="status">Checking connection…</span>
+    </header>
+
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <p class="eyebrow">A simple helper for your field</p>
+        <h1 id="welcome-title">Let’s check your crop</h1>
+        <p class="welcome-copy">Choose a crop to get started. Help is on the way.</p>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Crop helper">
+        <button class="tab-button" id="tab-symptoms" type="button" role="tab" aria-selected="true" aria-controls="diagnose-panel" tabindex="0">Check symptoms</button>
+        <button class="tab-button" id="tab-watch" type="button" role="tab" aria-selected="false" aria-controls="watch-panel" tabindex="-1">What to watch now</button>
+      </nav>
+
+      <section class="workspace" aria-label="Crop health helper">
+        <div class="panel crop-panel">
+          <label for="crop-picker">Your crop</label>
+          <select id="crop-picker" aria-label="Choose your crop" disabled>
+            <option value="">Loading crop choices…</option>
+          </select>
+
+          <div id="diagnose-panel" role="tabpanel" aria-labelledby="tab-symptoms">
+            <section class="voice-tools" aria-label="Voice input">
+              <div class="voice-controls">
+                <label for="speech-language">Voice language</label>
+                <select id="speech-language">
+                  <option value="en-IN">English (India)</option>
+                  <option value="en-US">English (US)</option>
+                </select>
+                <button class="mic-button" id="mic-button" type="button">
+                  <span aria-hidden="true">🎙️</span>
+                  <span id="mic-label">Speak</span>
+                </button>
+              </div>
+              <label for="transcript">What you said (edit if needed)</label>
+              <textarea id="transcript" rows="2" placeholder="Describe what you see"></textarea>
+              <p class="voice-message" id="voice-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <div class="next-step" aria-live="polite">
+              <span class="step-number">1</span>
+              <div>
+                <h2>What do you see?</h2>
+                <p>Select all that apply.</p>
+              </div>
+            </div>
+
+            <div class="symptom-grid" id="symptom-grid" role="group" aria-label="Choose visible symptoms"></div>
+            <p class="app-message" id="app-message" role="status" aria-live="polite">Loading crop checks…</p>
+            <div class="actions-row">
+              <p class="selection-count" id="selection-count">0 symptoms selected</p>
+              <button class="text-button" id="clear-selection" type="button" disabled>Clear choices</button>
+            </div>
+
+            <section class="photo-tools" id="photo-tools" aria-labelledby="photo-title">
+              <h2 id="photo-title">Photo check</h2>
+              <p class="photo-offline-note" id="photo-offline-note">Photo check needs internet. Tap symptoms to check your crop offline.</p>
+              <div id="photo-controls" hidden>
+                <label for="photo-input">Take or upload a crop photo</label>
+                <input id="photo-input" type="file" accept="image/*" capture="environment">
+                <img id="photo-preview" alt="Compressed crop photo preview" hidden>
+                <button class="photo-action" id="photo-analyze" type="button" disabled>Check photo</button>
+                <p class="photo-message" id="photo-message" role="status" aria-live="polite"></p>
+                <div class="photo-confirm" id="photo-confirm" hidden>
+                  <h3 id="photo-findings"></h3>
+                  <p id="photo-details"></p>
+                  <div class="photo-confirm-actions">
+                    <button class="photo-action" id="photo-yes" type="button">Yes, use these symptoms</button>
+                    <button class="photo-no" id="photo-no" type="button">No, try again</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div id="watch-panel" role="tabpanel" aria-labelledby="tab-watch" hidden>
+            <h2 class="watch-title">Check by crop stage</h2>
+            <p class="watch-copy">Choose a stage or enter days since sowing.</p>
+            <label for="watch-stage">Growth stage</label>
+            <select id="watch-stage" disabled>
+              <option value="">Choose a stage</option>
+            </select>
+            <div class="or-divider"><span>OR</span></div>
+            <label for="days-since-sowing">Days since sowing</label>
+            <input id="days-since-sowing" type="number" min="0" max="365" inputmode="numeric" placeholder="For example, 45" disabled>
+            <p class="watch-copy">Guidance works offline. Check your field regularly.</p>
+          </div>
+        </div>
+
+        <aside class="panel result-panel" id="result-panel" aria-label="Crop guidance" aria-live="polite">
+          <div id="result-content">
+            <div class="result-icon" aria-hidden="true">🌱</div>
+            <h2>Your crop check will show here</h2>
+            <p>Choose your crop and tap any symptoms you see.</p>
+            <p class="safety-note">This is an AI guess, not confirmed.</p>
+          </div>
+          <div id="watch-result" hidden>
+            <div class="result-icon" aria-hidden="true">📅</div>
+            <h2>Choose a crop stage or days</h2>
+            <p>Your offline field checklist will appear here.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for Bihar farmers</span>
+      <span>Farmer support</span>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,297 @@
+[
+  {
+    "id": "rice_leaf_blast",
+    "crop_ids": [
+      "rice"
+    ],
+    "stage_ids": [
+      "vegetative",
+      "reproductive"
+    ],
+    "symptom_ids": [
+      "brown_spots",
+      "leaf_drying"
+    ],
+    "keywords": {
+      "en": [
+        "rice blast",
+        "diamond-shaped spots",
+        "leaf blast"
+      ]
+    },
+    "name": {
+      "en": "Possible rice blast"
+    },
+    "field_look_for": {
+      "en": "Look for grey-centred, dark-edged spots on leaves and note how many plants are affected."
+    },
+    "check_today": [
+      {
+        "en": "Check several plants in different parts of the field."
+      },
+      {
+        "en": "Note whether spots are spreading to new leaves."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Keep a photo and note the date and field area affected."
+      },
+      {
+        "en": "Ask your KVK for advice before using any chemical."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not spray or mix chemicals based on this guess."
+      }
+    ],
+    "urgency": "watch"
+  },
+  {
+    "id": "rice_bacterial_leaf_blight",
+    "crop_ids": [
+      "rice"
+    ],
+    "stage_ids": [
+      "vegetative",
+      "reproductive"
+    ],
+    "symptom_ids": [
+      "yellow_leaves",
+      "leaf_drying"
+    ],
+    "keywords": {
+      "en": [
+        "bacterial leaf blight",
+        "yellow leaf edge",
+        "water-soaked streak"
+      ]
+    },
+    "name": {
+      "en": "Possible bacterial leaf blight"
+    },
+    "field_look_for": {
+      "en": "Check whether yellowing starts at leaf tips or edges and moves inward."
+    },
+    "check_today": [
+      {
+        "en": "Inspect leaves on both healthy-looking and affected plants."
+      },
+      {
+        "en": "Record recent rain, flooding, or field work."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Avoid moving wet plant material between field areas."
+      },
+      {
+        "en": "Ask a local KVK to confirm the cause."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not treat yellow leaves as proof of this disease."
+      }
+    ],
+    "urgency": "watch"
+  },
+  {
+    "id": "rice_stem_borer",
+    "crop_ids": [
+      "rice"
+    ],
+    "stage_ids": [
+      "vegetative",
+      "reproductive"
+    ],
+    "symptom_ids": [
+      "stem_damage",
+      "leaf_drying"
+    ],
+    "keywords": {
+      "en": [
+        "stem borer",
+        "dead heart",
+        "white ear"
+      ]
+    },
+    "name": {
+      "en": "Possible rice stem borer damage"
+    },
+    "field_look_for": {
+      "en": "Look for a dead central shoot or pale, empty-looking panicles and check nearby plants."
+    },
+    "check_today": [
+      {
+        "en": "Open a few affected shoots and look for signs of boring."
+      },
+      {
+        "en": "Estimate how many plants show the same damage."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Take clear photos of the affected shoot and nearby plants."
+      },
+      {
+        "en": "Ask your KVK to identify the cause and local options."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not apply a pesticide without local expert advice."
+      }
+    ],
+    "urgency": "watch"
+  },
+  {
+    "id": "wheat_yellow_rust",
+    "crop_ids": [
+      "wheat"
+    ],
+    "stage_ids": [
+      "vegetative",
+      "reproductive"
+    ],
+    "symptom_ids": [
+      "orange_patches",
+      "yellow_leaves"
+    ],
+    "keywords": {
+      "en": [
+        "yellow rust",
+        "stripe rust",
+        "orange pustules"
+      ]
+    },
+    "name": {
+      "en": "Possible wheat yellow rust"
+    },
+    "field_look_for": {
+      "en": "Look for yellow-orange lines or powdery marks along wheat leaves."
+    },
+    "check_today": [
+      {
+        "en": "Check several rows, including the field edges."
+      },
+      {
+        "en": "See whether marks rub off as coloured powder."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Photograph leaves from affected and unaffected areas."
+      },
+      {
+        "en": "Contact your KVK promptly if the marks are spreading."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not use a chemical from an unverified recommendation."
+      }
+    ],
+    "urgency": "today"
+  },
+  {
+    "id": "maize_fall_armyworm",
+    "crop_ids": [
+      "maize"
+    ],
+    "stage_ids": [
+      "early",
+      "vegetative"
+    ],
+    "symptom_ids": [
+      "holes_in_leaves",
+      "stem_damage"
+    ],
+    "keywords": {
+      "en": [
+        "fall armyworm",
+        "windowpane damage",
+        "frass",
+        "ragged holes"
+      ]
+    },
+    "name": {
+      "en": "Possible fall armyworm damage"
+    },
+    "field_look_for": {
+      "en": "Look inside the whorl for fresh leaf damage and sawdust-like material; check multiple plants."
+    },
+    "check_today": [
+      {
+        "en": "Inspect the whorl gently on a few affected plants."
+      },
+      {
+        "en": "Record how much of the field has similar damage."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Take a close photo and show it to a local agriculture worker or KVK."
+      },
+      {
+        "en": "Follow local integrated pest-management guidance."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not put a chemical into the whorl without expert guidance."
+      }
+    ],
+    "urgency": "today"
+  },
+  {
+    "id": "potato_late_blight",
+    "crop_ids": [
+      "potato"
+    ],
+    "stage_ids": [
+      "vegetative",
+      "reproductive"
+    ],
+    "symptom_ids": [
+      "brown_spots",
+      "leaf_drying"
+    ],
+    "keywords": {
+      "en": [
+        "late blight",
+        "water-soaked spot",
+        "white growth underside"
+      ]
+    },
+    "name": {
+      "en": "Possible potato late blight"
+    },
+    "field_look_for": {
+      "en": "Check for rapidly spreading dark patches and pale growth under leaves, especially after wet weather."
+    },
+    "check_today": [
+      {
+        "en": "Inspect both sides of leaves in several parts of the field."
+      },
+      {
+        "en": "Note whether damage is spreading after rain or dew."
+      }
+    ],
+    "safe_steps": [
+      {
+        "en": "Keep affected plants separate from healthy planting material."
+      },
+      {
+        "en": "Seek prompt confirmation from your KVK."
+      }
+    ],
+    "do_not": [
+      {
+        "en": "Do not use this guess alone to decide a chemical treatment."
+      }
+    ],
+    "urgency": "today"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "kisan_call_centre": {
+    "name": {
+      "en": "Kisan Call Centre"
+    },
+    "phone": "1800-180-1551"
+  },
+  "call_expert_when": [
+    {
+      "en": "Damage is spreading quickly or affecting many plants."
+    },
+    {
+      "en": "The crop is wilting suddenly, dying, or has severe stem damage."
+    },
+    {
+      "en": "You are considering a chemical treatment or cannot identify the cause."
+    }
+  ],
+  "chemical_safety": {
+    "en": "For chemical needs, consult your local Krishi Vigyan Kendra (KVK). Do not rely on an AI guess for a pesticide choice or dose."
+  }
+}

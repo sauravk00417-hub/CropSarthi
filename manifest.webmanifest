@@ -1,0 +1,19 @@
+{
+  "name": "Bihar Crop Helper",
+  "short_name": "Crop Helper",
+  "description": "Offline crop health checks for Bihar farmers.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f1",
+  "theme_color": "#164e3b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

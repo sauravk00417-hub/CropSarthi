@@ -1,0 +1,93 @@
+[
+  {
+    "id": "early",
+    "name": {
+      "en": "Early growth"
+    },
+    "crop_ids": [
+      "rice",
+      "wheat",
+      "maize",
+      "potato"
+    ],
+    "days_since_sowing": {
+      "min": 0,
+      "max": 30
+    },
+    "checklist": [
+      {
+        "en": "Check whether seedlings are emerging evenly."
+      },
+      {
+        "en": "Look for missing plants, feeding damage, or standing water."
+      }
+    ],
+    "inspect_problem_ids": [
+      "rice_stem_borer",
+      "maize_fall_armyworm"
+    ]
+  },
+  {
+    "id": "vegetative",
+    "name": {
+      "en": "Leaf and stem growth"
+    },
+    "crop_ids": [
+      "rice",
+      "wheat",
+      "maize",
+      "potato"
+    ],
+    "days_since_sowing": {
+      "min": 31,
+      "max": 75
+    },
+    "checklist": [
+      {
+        "en": "Check leaf colour and both sides of a few leaves."
+      },
+      {
+        "en": "Look for spots, holes, wilting, or uneven growth."
+      }
+    ],
+    "inspect_problem_ids": [
+      "rice_leaf_blast",
+      "rice_bacterial_leaf_blight",
+      "rice_stem_borer",
+      "wheat_yellow_rust",
+      "maize_fall_armyworm",
+      "potato_late_blight"
+    ]
+  },
+  {
+    "id": "reproductive",
+    "name": {
+      "en": "Flowering or grain / tuber formation"
+    },
+    "crop_ids": [
+      "rice",
+      "wheat",
+      "maize",
+      "potato"
+    ],
+    "days_since_sowing": {
+      "min": 76,
+      "max": 180
+    },
+    "checklist": [
+      {
+        "en": "Check flowers, grain heads, or tubers for normal development."
+      },
+      {
+        "en": "Note lodging, new leaf damage, or rapid spread of spots."
+      }
+    ],
+    "inspect_problem_ids": [
+      "rice_leaf_blast",
+      "rice_bacterial_leaf_blight",
+      "rice_stem_borer",
+      "wheat_yellow_rust",
+      "potato_late_blight"
+    ]
+  }
+]

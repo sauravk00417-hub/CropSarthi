@@ -1,0 +1,114 @@
+[
+  {
+    "id": "yellow_leaves",
+    "emoji": "🍃",
+    "name": {
+      "en": "Yellow leaves"
+    },
+    "keywords": {
+      "en": [
+        "yellow",
+        "yellowing",
+        "pale"
+      ]
+    }
+  },
+  {
+    "id": "brown_spots",
+    "emoji": "🟤",
+    "name": {
+      "en": "Brown spots"
+    },
+    "keywords": {
+      "en": [
+        "brown spot",
+        "brown spots",
+        "spot"
+      ]
+    }
+  },
+  {
+    "id": "leaf_drying",
+    "emoji": "🥀",
+    "name": {
+      "en": "Drying leaves"
+    },
+    "keywords": {
+      "en": [
+        "dry",
+        "drying",
+        "wilt"
+      ]
+    }
+  },
+  {
+    "id": "holes_in_leaves",
+    "emoji": "🕳️",
+    "name": {
+      "en": "Holes in leaves"
+    },
+    "keywords": {
+      "en": [
+        "hole",
+        "holes",
+        "chewed"
+      ]
+    }
+  },
+  {
+    "id": "white_powder",
+    "emoji": "⚪",
+    "name": {
+      "en": "White powder or coating"
+    },
+    "keywords": {
+      "en": [
+        "white powder",
+        "white coating",
+        "powder"
+      ]
+    }
+  },
+  {
+    "id": "orange_patches",
+    "emoji": "🟠",
+    "name": {
+      "en": "Orange patches"
+    },
+    "keywords": {
+      "en": [
+        "orange patch",
+        "orange patches",
+        "rust"
+      ]
+    }
+  },
+  {
+    "id": "stunted_growth",
+    "emoji": "📏",
+    "name": {
+      "en": "Slow or stunted growth"
+    },
+    "keywords": {
+      "en": [
+        "slow growth",
+        "stunted",
+        "small plants"
+      ]
+    }
+  },
+  {
+    "id": "stem_damage",
+    "emoji": "🪵",
+    "name": {
+      "en": "Stem or shoot damage"
+    },
+    "keywords": {
+      "en": [
+        "stem damage",
+        "shoot damage",
+        "dead heart"
+      ]
+    }
+  }
+]

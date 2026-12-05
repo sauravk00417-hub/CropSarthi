@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rice",
+    "name": {
+      "en": "Rice"
+    }
+  },
+  {
+    "id": "wheat",
+    "name": {
+      "en": "Wheat"
+    }
+  },
+  {
+    "id": "maize",
+    "name": {
+      "en": "Maize"
+    }
+  },
+  {
+    "id": "potato",
+    "name": {
+      "en": "Potato"
+    }
+  }
+]
