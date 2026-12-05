@@ -44,11 +44,30 @@ function isId(value) {
   return typeof value === "string" && /^[a-z0-9_-]{1,80}$/.test(value);
 }
 
+function isValidText(value, maximumLength, allowEmpty = false) {
+  return (
+    typeof value === "string" &&
+    value.length <= maximumLength &&
+    (allowEmpty || value.trim().length > 0)
+  );
+}
+
 function normalizeInput(input) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) {
-    return null;
-  }
-  if (!input.crop || !isId(input.crop.id) || !Array.isArray(input.candidates)) {
+  if (
+    !input ||
+    typeof input !== "object" ||
+    Array.isArray(input) ||
+    (input.action !== undefined && input.action !== "diagnose") ||
+    !isValidText(input.transcript, MAX_TRANSCRIPT_LENGTH, true) ||
+    !input.crop ||
+    typeof input.crop !== "object" ||
+    Array.isArray(input.crop) ||
+    !isId(input.crop.id) ||
+    !isValidText(input.crop.name, 100) ||
+    !Array.isArray(input.selectedSymptoms) ||
+    input.selectedSymptoms.length > 8 ||
+    !Array.isArray(input.candidates)
+  ) {
     return null;
   }
   if (input.candidates.length === 0 || input.candidates.length > MAX_CANDIDATES) {
@@ -56,23 +75,28 @@ function normalizeInput(input) {
   }
 
   const candidates = input.candidates.map((candidate) => {
-    if (!candidate || typeof candidate !== "object" || !isId(candidate.id)) {
-      return null;
-    }
-    const name = shortString(candidate.name, 160);
-    if (!name) {
+    if (
+      !candidate ||
+      typeof candidate !== "object" ||
+      Array.isArray(candidate) ||
+      !isId(candidate.id) ||
+      !isValidText(candidate.name, 160) ||
+      !Array.isArray(candidate.symptoms) ||
+      candidate.symptoms.length > 12 ||
+      !candidate.symptoms.every(isId) ||
+      !Array.isArray(candidate.keywords) ||
+      candidate.keywords.length > 20 ||
+      !candidate.keywords.every((keyword) => isValidText(keyword, 100)) ||
+      !isValidText(candidate.fieldLookFor, 500, true)
+    ) {
       return null;
     }
     return {
       id: candidate.id,
-      name,
-      symptoms: Array.isArray(candidate.symptoms)
-        ? candidate.symptoms.filter((item) => typeof item === "string").slice(0, 12).map((item) => item.slice(0, 80))
-        : [],
-      keywords: Array.isArray(candidate.keywords)
-        ? candidate.keywords.filter((item) => typeof item === "string").slice(0, 20).map((item) => item.slice(0, 100))
-        : [],
-      fieldLookFor: shortString(candidate.fieldLookFor, 500)
+      name: candidate.name.trim(),
+      symptoms: candidate.symptoms,
+      keywords: candidate.keywords,
+      fieldLookFor: candidate.fieldLookFor.trim()
     };
   });
 
@@ -80,21 +104,27 @@ function normalizeInput(input) {
     return null;
   }
 
-  const selectedSymptoms = Array.isArray(input.selectedSymptoms)
-    ? input.selectedSymptoms
-        .filter((symptom) => symptom && isId(symptom.id))
-        .slice(0, 8)
-        .map((symptom) => ({
-          id: symptom.id,
-          label: shortString(symptom.label, 100)
-        }))
-    : [];
+  const selectedSymptoms = input.selectedSymptoms.map((symptom) => {
+    if (
+      !symptom ||
+      typeof symptom !== "object" ||
+      Array.isArray(symptom) ||
+      !isId(symptom.id) ||
+      !isValidText(symptom.label, 100)
+    ) {
+      return null;
+    }
+    return { id: symptom.id, label: symptom.label.trim() };
+  });
+  if (selectedSymptoms.some((symptom) => !symptom)) {
+    return null;
+  }
 
   return {
-    transcript: shortString(input.transcript, MAX_TRANSCRIPT_LENGTH),
+    transcript: input.transcript.trim(),
     crop: {
       id: input.crop.id,
-      name: shortString(input.crop.name, 100)
+      name: input.crop.name.trim()
     },
     selectedSymptoms,
     candidates
@@ -108,31 +138,51 @@ function normalizePhotoInput(input) {
     Array.isArray(input) ||
     input.action !== "photo-inspect" ||
     !input.image ||
+    typeof input.image !== "object" ||
+    Array.isArray(input.image) ||
     input.image.mimeType !== "image/jpeg" ||
     typeof input.image.data !== "string" ||
     input.image.data.length === 0 ||
     input.image.data.length > MAX_PHOTO_BASE64_LENGTH ||
     !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(input.image.data) ||
     !Array.isArray(input.crops) ||
-    !Array.isArray(input.symptoms)
+    input.crops.length > 20 ||
+    !Array.isArray(input.symptoms) ||
+    input.symptoms.length > 8
   ) {
     return null;
   }
 
-  const crops = input.crops
-    .filter((crop) => crop && isId(crop.id))
-    .slice(0, 20)
-    .map((crop) => ({ id: crop.id, name: shortString(crop.name, 100) }));
-  const symptoms = input.symptoms
-    .filter((symptom) => symptom && isId(symptom.id))
-    .slice(0, 8)
-    .map((symptom) => ({ id: symptom.id, label: shortString(symptom.label, 100) }));
+  const crops = input.crops.map((crop) => {
+    if (
+      !crop ||
+      typeof crop !== "object" ||
+      Array.isArray(crop) ||
+      !isId(crop.id) ||
+      !isValidText(crop.name, 100)
+    ) {
+      return null;
+    }
+    return { id: crop.id, name: crop.name.trim() };
+  });
+  const symptoms = input.symptoms.map((symptom) => {
+    if (
+      !symptom ||
+      typeof symptom !== "object" ||
+      Array.isArray(symptom) ||
+      !isId(symptom.id) ||
+      !isValidText(symptom.label, 100)
+    ) {
+      return null;
+    }
+    return { id: symptom.id, label: symptom.label.trim() };
+  });
 
   if (
     !crops.length ||
     !symptoms.length ||
-    !crops.every((crop) => crop.name) ||
-    !symptoms.every((symptom) => symptom.label)
+    crops.some((crop) => !crop) ||
+    symptoms.some((symptom) => !symptom)
   ) {
     return null;
   }

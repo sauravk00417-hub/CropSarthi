@@ -1,114 +1,51 @@
+
 [
   {
     "id": "yellow_leaves",
-    "emoji": "🍃",
-    "name": {
-      "en": "Yellow leaves"
-    },
-    "keywords": {
-      "en": [
-        "yellow",
-        "yellowing",
-        "pale"
-      ]
-    }
+    "label_en": "Yellow leaves",
+    "label_hi": "पत्तियाँ पीली पड़ना",
+    "emoji": "🟡"
   },
   {
-    "id": "brown_spots",
-    "emoji": "🟤",
-    "name": {
-      "en": "Brown spots"
-    },
-    "keywords": {
-      "en": [
-        "brown spot",
-        "brown spots",
-        "spot"
-      ]
-    }
+    "id": "leaf_spots",
+    "label_en": "Spots or patches on leaves",
+    "label_hi": "पत्तियों पर धब्बे",
+    "emoji": "🍂"
   },
   {
-    "id": "leaf_drying",
-    "emoji": "🥀",
-    "name": {
-      "en": "Drying leaves"
-    },
-    "keywords": {
-      "en": [
-        "dry",
-        "drying",
-        "wilt"
-      ]
-    }
+    "id": "wilting",
+    "label_en": "Plant drooping or wilting",
+    "label_hi": "पौधे का मुरझाना",
+    "emoji": "🥀"
   },
   {
-    "id": "holes_in_leaves",
-    "emoji": "🕳️",
-    "name": {
-      "en": "Holes in leaves"
-    },
-    "keywords": {
-      "en": [
-        "hole",
-        "holes",
-        "chewed"
-      ]
-    }
-  },
-  {
-    "id": "white_powder",
-    "emoji": "⚪",
-    "name": {
-      "en": "White powder or coating"
-    },
-    "keywords": {
-      "en": [
-        "white powder",
-        "white coating",
-        "powder"
-      ]
-    }
-  },
-  {
-    "id": "orange_patches",
-    "emoji": "🟠",
-    "name": {
-      "en": "Orange patches"
-    },
-    "keywords": {
-      "en": [
-        "orange patch",
-        "orange patches",
-        "rust"
-      ]
-    }
+    "id": "holes_or_insects",
+    "label_en": "Holes, insects or eaten leaves",
+    "label_hi": "पत्तियों में छेद या कीड़े",
+    "emoji": "🐛"
   },
   {
     "id": "stunted_growth",
-    "emoji": "📏",
-    "name": {
-      "en": "Slow or stunted growth"
-    },
-    "keywords": {
-      "en": [
-        "slow growth",
-        "stunted",
-        "small plants"
-      ]
-    }
+    "label_en": "Slow or stunted growth",
+    "label_hi": "पौधे की बढ़वार रुकना",
+    "emoji": "🌱"
   },
   {
-    "id": "stem_damage",
-    "emoji": "🪵",
-    "name": {
-      "en": "Stem or shoot damage"
-    },
-    "keywords": {
-      "en": [
-        "stem damage",
-        "shoot damage",
-        "dead heart"
-      ]
-    }
+    "id": "flooded_field",
+    "label_en": "Flooded or waterlogged field",
+    "label_hi": "खेत में पानी भरना",
+    "emoji": "🌊"
+  },
+  {
+    "id": "white_or_powdery",
+    "label_en": "White growth or powder on plants",
+    "label_hi": "पत्तियों पर सफेद परत या पाउडर",
+    "emoji": "⚪"
+  },
+  {
+    "id": "grain_or_ear_problem",
+    "label_en": "Damaged grains, pods, flowers or ears",
+    "label_hi": "बालियों, दानों या फलियों में समस्या",
+    "emoji": "🌾"
   }
 ]

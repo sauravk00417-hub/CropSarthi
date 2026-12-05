@@ -10,15 +10,16 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Bihar Crop Helper home">
         <span class="brand-mark" aria-hidden="true">🌾</span>
         <span>Bihar Crop Helper</span>
       </a>
-      <span class="status-badge" id="network-status" role="status">Checking connection…</span>
+      <span class="status-badge" id="network-status" role="status" aria-live="polite">Checking connection…</span>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="welcome" aria-labelledby="welcome-title">
         <p class="eyebrow">A simple helper for your field</p>
         <h1 id="welcome-title">Let’s check your crop</h1>
@@ -41,17 +42,18 @@
             <section class="voice-tools" aria-label="Voice input">
               <div class="voice-controls">
                 <label for="speech-language">Voice language</label>
-                <select id="speech-language">
+                <select id="speech-language" aria-label="Voice recognition language">
                   <option value="en-IN">English (India)</option>
                   <option value="en-US">English (US)</option>
+                  <option value="hi-IN">Hindi (India)</option>
                 </select>
-                <button class="mic-button" id="mic-button" type="button">
+                <button class="mic-button" id="mic-button" type="button" aria-label="Start voice input">
                   <span aria-hidden="true">🎙️</span>
                   <span id="mic-label">Speak</span>
                 </button>
               </div>
               <label for="transcript">What you said (edit if needed)</label>
-              <textarea id="transcript" rows="2" placeholder="Describe what you see"></textarea>
+              <textarea id="transcript" rows="2" placeholder="Describe what you see" aria-label="Voice transcript"></textarea>
               <p class="voice-message" id="voice-message" role="status" aria-live="polite"></p>
             </section>
 
@@ -75,7 +77,7 @@
               <p class="photo-offline-note" id="photo-offline-note">Photo check needs internet. Tap symptoms to check your crop offline.</p>
               <div id="photo-controls" hidden>
                 <label for="photo-input">Take or upload a crop photo</label>
-                <input id="photo-input" type="file" accept="image/*" capture="environment">
+                <input id="photo-input" type="file" accept="image/*" capture="environment" aria-label="Take or upload a crop photo">
                 <img id="photo-preview" alt="Compressed crop photo preview" hidden>
                 <button class="photo-action" id="photo-analyze" type="button" disabled>Check photo</button>
                 <p class="photo-message" id="photo-message" role="status" aria-live="polite"></p>
@@ -95,18 +97,18 @@
             <h2 class="watch-title">Check by crop stage</h2>
             <p class="watch-copy">Choose a stage or enter days since sowing.</p>
             <label for="watch-stage">Growth stage</label>
-            <select id="watch-stage" disabled>
+            <select id="watch-stage" aria-label="Growth stage" disabled>
               <option value="">Choose a stage</option>
             </select>
             <div class="or-divider"><span>OR</span></div>
             <label for="days-since-sowing">Days since sowing</label>
-            <input id="days-since-sowing" type="number" min="0" max="365" inputmode="numeric" placeholder="For example, 45" disabled>
+            <input id="days-since-sowing" type="number" min="0" max="365" inputmode="numeric" placeholder="For example, 45" aria-label="Days since sowing" disabled>
             <p class="watch-copy">Guidance works offline. Check your field regularly.</p>
           </div>
         </div>
 
         <aside class="panel result-panel" id="result-panel" aria-label="Crop guidance" aria-live="polite">
-          <div id="result-content">
+          <div id="result-content" aria-live="polite">
             <div class="result-icon" aria-hidden="true">🌱</div>
             <h2>Your crop check will show here</h2>
             <p>Choose your crop and tap any symptoms you see.</p>
@@ -125,6 +127,7 @@
       <span>Made for Bihar farmers</span>
       <span>Farmer support</span>
     </footer>
-    <script src="app.js"></script>
+    <script src="matcher.js" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>

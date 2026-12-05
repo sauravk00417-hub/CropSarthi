@@ -1,22 +1,24 @@
+
 {
-  "kisan_call_centre": {
-    "name": {
-      "en": "Kisan Call Centre"
-    },
-    "phone": "1800-180-1551"
-  },
-  "call_expert_when": [
-    {
-      "en": "Damage is spreading quickly or affecting many plants."
-    },
-    {
-      "en": "The crop is wilting suddenly, dying, or has severe stem damage."
-    },
-    {
-      "en": "You are considering a chemical treatment or cannot identify the cause."
-    }
-  ],
-  "chemical_safety": {
-    "en": "For chemical needs, consult your local Krishi Vigyan Kendra (KVK). Do not rely on an AI guess for a pesticide choice or dose."
-  }
+  "kisan_call_centre": "1800-180-1551",
+  "kvk_note": "Farmers should contact their nearest Krishi Vigyan Kendra (KVK), Block Agriculture Officer or Bihar Agriculture Department extension worker for field-level confirmation. The Kisan Call Centre provides agricultural advice in local languages. Share crop name, village, sowing or transplanting date, crop stage, affected area, photographs, recent rainfall and flood duration. For post-flood fields, ask for separate assessment of surviving plants, dead plants, soil damage, drainage and nutrient status. ICAR flood-management work in Bihar identifies hybrid maize, lentil, mustard, brinjal, tomato, cucumber, cabbage and cauliflower as possible alternate crops after flooding. Selection must depend on water recession, sowing window, soil condition, land elevation, irrigation availability and local KVK advice. Do not recommend every alternate crop to every farmer.",
+  "when_to_call": [
+    "Plants are dying quickly or disease is spreading across the field.",
+    "Yellow, brown or white symptoms cannot be distinguished from nutrient deficiency.",
+    "Several plants suddenly wilt despite adequate soil moisture.",
+    "Wheat shows spreading yellow rust stripes or severe foliar blight.",
+    "Potato leaves develop rapidly spreading dark water-soaked lesions.",
+    "Maize has widespread fall armyworm or stem-borer damage.",
+    "Mustard aphids cover flowering branches and pod formation is affected.",
+    "Rice develops large areas of hopper burn, dead hearts or white ears.",
+    "Rice remains submerged for several days and survival is uncertain.",
+    "Floodwater has receded but crop roots continue rotting.",
+    "Large quantities of sand or silt have covered agricultural land.",
+    "A farmer cannot decide whether to retain a damaged crop or replant.",
+    "Post-flood soil fertility and nutrient status are uncertain.",
+    "Unknown insects are appearing in large groups after flooding.",
+    "Vegetable nursery seedlings are collapsing or showing widespread wilt.",
+    "A disease or pest does not match the AI agent's documented symptoms.",
+    "A pesticide or other crop treatment is being considered but its registration or suitability is uncertain."
+  ]
 }

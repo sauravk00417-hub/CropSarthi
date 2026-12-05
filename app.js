@@ -85,6 +85,103 @@ function createTextElement(tagName, className, text) {
   return element;
 }
 
+function englishNameFromId(id) {
+  return id.replace(/_/g, " ").replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+function normalizeTextItems(items) {
+  return Array.isArray(items)
+    ? items.filter((item) => typeof item === "string").map((en) => ({ en }))
+    : [];
+}
+
+function normalizeStage(stage) {
+  const dayRange = typeof stage.days_after_sowing_range === "string"
+    ? stage.days_after_sowing_range.match(/^(\d+)\s*-\s*(\d+)$/)
+    : null;
+  return {
+    ...stage,
+    id: `${stage.crop}_${stage.stage}`,
+    name: { en: englishNameFromId(stage.stage) },
+    crop_ids: [stage.crop],
+    days_since_sowing: dayRange
+      ? { min: Number(dayRange[1]), max: Number(dayRange[2]) }
+      : { min: 1, max: 0 },
+    checklist: normalizeTextItems(stage.tasks),
+    inspect_problem_ids: Array.isArray(stage.watch_problem_ids) ? stage.watch_problem_ids : []
+  };
+}
+
+function stagesOverlap(problemStage, guidanceStage) {
+  const guidanceParts = guidanceStage.split("_");
+  return problemStage.split("_").some((part) =>
+    part.length > 2 && part !== "and" && guidanceParts.includes(part)
+  );
+}
+
+function normalizeProblem(problem, crops, stages) {
+  const cropIds = problem.crop === "multiple_crops"
+    ? crops.map((crop) => crop.id)
+    : [problem.crop];
+  const stageIds = stages
+    .filter((stage) =>
+      cropIds.includes(stage.crop) &&
+      problem.stages.some((problemStage) => stagesOverlap(problemStage, stage.stage))
+    )
+    .map((stage) => stage.id);
+  const urgency = {
+    call_expert: "expert",
+    act_today: "today",
+    watch: "watch"
+  };
+
+  return {
+    ...problem,
+    crop_ids: cropIds,
+    stage_ids: stageIds,
+    symptom_ids: problem.symptom_ids,
+    keywords: {
+      en: Array.isArray(problem.keywords_en) ? problem.keywords_en : [],
+      hi: Array.isArray(problem.keywords_hi) ? problem.keywords_hi : []
+    },
+    name: { en: problem.name_en },
+    field_look_for: { en: problem.look_for },
+    check_today: normalizeTextItems(problem.check_today),
+    safe_steps: normalizeTextItems(problem.safe_actions),
+    do_not: normalizeTextItems(problem.avoid),
+    urgency: urgency[problem.urgency] || "watch"
+  };
+}
+
+function normalizeCropOptions(crops, problems, stages) {
+  const options = new Map(
+    crops.map((crop) => [crop.id, crop])
+  );
+  const referencedCropIds = [
+    ...problems.map((problem) => problem.crop),
+    ...stages.map((stage) => stage.crop)
+  ];
+  for (const id of referencedCropIds) {
+    if (typeof id === "string" && id !== "multiple_crops" && !options.has(id)) {
+      options.set(id, { id, name: { en: englishNameFromId(id) } });
+    }
+  }
+  return [...options.values()];
+}
+
+function normalizeEscalation(escalation) {
+  const phone = typeof escalation.kisan_call_centre === "string"
+    ? escalation.kisan_call_centre
+    : escalation.kisan_call_centre?.phone;
+  if (typeof phone !== "string" || !phone.trim()) {
+    throw new Error("Kisan Call Centre details are missing from the crop data.");
+  }
+  return {
+    ...escalation,
+    kisan_call_centre: { phone: phone.trim() }
+  };
+}
+
 function renderCropOptions() {
   cropPicker.replaceChildren(new Option("Choose a crop", ""));
   for (const crop of state.crops) {
@@ -356,49 +453,6 @@ async function inspectPhoto() {
   }
 }
 
-function normalizeText(value) {
-  return value.toLocaleLowerCase("en").replace(/\s+/g, " ").trim();
-}
-
-function getMatchedSymptomIds(transcript) {
-  const matchedIds = new Set(state.selectedSymptoms);
-  const normalizedTranscript = normalizeText(transcript);
-  if (!normalizedTranscript) {
-    return matchedIds;
-  }
-
-  for (const symptom of state.symptoms) {
-    const keywords = symptom.keywords?.en ?? [];
-    if (keywords.some((keyword) => normalizedTranscript.includes(normalizeText(keyword)))) {
-      matchedIds.add(symptom.id);
-    }
-  }
-  return matchedIds;
-}
-
-function scoreProblems({ cropId, symptomIds, stageId, transcript, limit = 3 }) {
-  const normalizedTranscript = normalizeText(transcript);
-  const scored = state.problems.map((problem) => {
-    const cropMatch = problem.crop_ids.includes(cropId);
-    const stageMatch = Boolean(stageId && problem.stage_ids.includes(stageId));
-    const symptomHits = problem.symptom_ids.filter((id) => symptomIds.has(id)).length;
-    const problemKeywords = problem.keywords?.en ?? [];
-    const keywordHits = normalizedTranscript
-      ? problemKeywords.filter((keyword) => normalizedTranscript.includes(normalizeText(keyword))).length
-      : 0;
-    const score = symptomHits * 4 + keywordHits * 3 + (cropMatch ? 5 : 0) + (stageMatch ? 2 : 0);
-    const evidence = symptomHits * 3 + keywordHits * 2 + (stageMatch ? 1 : 0);
-    const confidence = evidence >= 6 ? "high" : evidence >= 3 ? "medium" : "low";
-
-    return { problem, cropMatch, score, confidence };
-  });
-
-  return scored
-    .filter((candidate) => candidate.cropMatch)
-    .sort((left, right) => right.score - left.score || left.problem.id.localeCompare(right.problem.id))
-    .slice(0, limit);
-}
-
 function appendListSection(parent, heading, items, className = "result-section") {
   if (!items?.length) {
     return;
@@ -504,9 +558,40 @@ function getUrgency(candidate) {
   return { state: "watch", label: "Keep watching" };
 }
 
-function renderResult(candidates) {
+function appendCallButton(parent) {
+  const callButton = document.createElement("a");
+  callButton.className = "call-button";
+  callButton.href = `tel:${state.escalation.kisan_call_centre.phone}`;
+  callButton.textContent = `Call Kisan Call Centre ${state.escalation.kisan_call_centre.phone}`;
+  parent.append(callButton);
+}
+
+function renderResult(candidates, confidence = "low") {
   resultContent.replaceChildren();
   if (!candidates.length) {
+    if (state.selectedCropId && (state.selectedSymptoms.size || state.transcript.trim())) {
+      const header = createTextElement("div", "result-header", "Call an expert");
+      header.dataset.urgency = "expert";
+      const confidenceBadge = createTextElement(
+        "span",
+        "confidence-badge",
+        `${confidence} local confidence`
+      );
+      confidenceBadge.dataset.band = confidence;
+      const metadata = createTextElement("div", "result-meta", "");
+      metadata.append(confidenceBadge, createTextElement("span", "local-badge", "No local match"));
+      resultContent.append(
+        header,
+        metadata,
+        createTextElement("h2", "", "No clear local match"),
+        createTextElement("p", "", "Try another symptom or ask your KVK to check the crop.")
+      );
+      appendCallButton(resultContent);
+      resultContent.append(
+        createTextElement("p", "safety-note", "This is an AI guess, not confirmed.")
+      );
+      return;
+    }
     resultContent.append(
       createTextElement("div", "result-icon", "🌱"),
       createTextElement(
@@ -551,11 +636,7 @@ function renderResult(candidates) {
   appendListSection(resultContent, "Safe steps first", primary.problem.safe_steps);
   appendListSection(resultContent, "Do not", primary.problem.do_not);
 
-  const callButton = document.createElement("a");
-  callButton.className = "call-button";
-  callButton.href = `tel:${state.escalation.kisan_call_centre.phone}`;
-  callButton.textContent = `Call Kisan Call Centre ${state.escalation.kisan_call_centre.phone}`;
-  resultContent.append(callButton);
+  appendCallButton(resultContent);
   resultContent.append(createTextElement("p", "safety-note", "This is an AI guess, not confirmed."));
 
   if (alternates.length) {
@@ -607,7 +688,7 @@ function createEnhancementPayload(candidates) {
       id: problem.id,
       name: problem.name.en,
       symptoms: problem.symptom_ids,
-      keywords: problem.keywords?.en ?? [],
+        keywords: Object.values(problem.keywords || {}).flat(),
       fieldLookFor: problem.field_look_for.en
     }))
   };
@@ -673,15 +754,20 @@ function updateResult() {
     return;
   }
   setMessage("");
-  const symptomIds = getMatchedSymptomIds(state.transcript);
-  const candidates = scoreProblems({
+  const symptomIds = window.CropMatcher.getMatchedSymptomIds(
+    state.symptoms,
+    state.selectedSymptoms,
+    state.transcript
+  );
+  const matching = window.CropMatcher.matchProblems(state.problems, {
     cropId: state.selectedCropId,
     symptomIds,
     stageId: state.selectedStageId,
     transcript: state.transcript,
     limit: 5
   });
-  renderResult(candidates.slice(0, 3));
+  const candidates = matching.candidates;
+  renderResult(candidates.slice(0, 3), matching.confidence);
   saveLastCheck();
   if (navigator.onLine && candidates.length) {
     state.onlineTimer = setTimeout(() => {
@@ -799,11 +885,19 @@ async function loadData() {
   const [crops, symptoms, problems, stages, escalation] = await Promise.all(
     responses.map((response) => response.json())
   );
-  state.crops = crops;
-  state.symptoms = symptoms;
-  state.problems = problems;
-  state.stages = stages;
-  state.escalation = escalation;
+  const normalizedEscalation = normalizeEscalation(escalation);
+  state.crops = normalizeCropOptions(crops, problems, stages);
+  state.symptoms = symptoms.map((symptom) => ({
+    ...symptom,
+    name: { en: symptom.label_en },
+    keywords: {
+      en: Array.isArray(symptom.keywords_en) ? symptom.keywords_en : [],
+      hi: Array.isArray(symptom.keywords_hi) ? symptom.keywords_hi : []
+    }
+  }));
+  state.stages = stages.map(normalizeStage);
+  state.problems = problems.map((problem) => normalizeProblem(problem, state.crops, stages));
+  state.escalation = normalizedEscalation;
 
   renderCropOptions();
   restoreLastCheck();

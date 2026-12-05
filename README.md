@@ -1,81 +1,90 @@
 # Bihar Crop Helper
 
-A small, English-only crop-health helper for Bihar farmers using basic Android phones and unreliable internet. The interface uses large tap targets and short labels. It is a guide for field observations, not a confirmed diagnosis.
+A lightweight crop-health helper built with plain HTML, CSS, and JavaScript for farmers using basic Android phones and patchy internet.
 
-## The problem and users
+## Problem (Growing stage: crop health, pests and disease for Bihar farmers)
 
-Farmers may need a first step when crop damage appears but a reliable connection or immediate expert help is not available. This app helps farmers choose a crop, record visible symptoms, and get a short list of observations and safe next steps. It is designed for low-literacy use, but currently has English text only.
+Farmers need a quick first step to describe visible crop problems, especially when connectivity or immediate expert advice is limited. This tool helps organize observations; it cannot confirm a diagnosis.
 
-## How it works
+## Who it is for
 
-- **Tap symptoms:** Choose a crop and any visible symptom cards. Local matching always runs first and ranks crop-specific problems using symptom, keyword, crop, and growth-stage matches.
-- **Talk or type:** Optional browser speech recognition fills an editable English transcript. Local keyword matching uses it. Speech recognition support and connectivity vary by browser.
-- **Optional online re-ranking:** When online, the app sends the transcript, selected symptoms, crop, and up to five local candidates to `/.netlify/functions/diagnose`. Gemini may select only from those candidates or return unsure. A failed or timed-out request leaves the local result in place.
-- **Photo check:** When online, a selected image is resized in the browser to at most 1024 pixels on its longest side and encoded as JPEG at quality 0.7. The function returns structured observations (crop, plant part, visible symptom options, image quality, and confidence). The farmer must confirm before those symptoms are used for local matching. Photos are not saved to local storage.
-- **What to watch now:** Choose a crop and growth stage, or enter days since sowing, for an offline checklist and related problems to inspect.
+Bihar farmers and community helpers using mobile phones, including people who benefit from large controls, short labels, and visual symptom choices. Interface text is English; Hindi is available as a speech-recognition language and for local keyword matching.
 
-Every result is labelled **“This is an AI guess, not confirmed.”** A call button reaches the Kisan Call Centre at **1800-180-1551**.
+## What it does (3 features)
+
+1. **Talk or tap:** Pick a crop, select symptom cards, or enter/edit a transcript. Speech recognition offers English (India), English (US), and Hindi (India).
+2. **Photo check:** While online, take or upload a crop photo. The browser resizes it to about 1024 pixels and JPEG quality 0.7. Review and confirm the extracted observations before matching.
+3. **What to watch now:** Choose a crop and growth stage or days since sowing to see an offline checklist and related problems to inspect.
+
+## How it works (talk or tap, local matching first, Gemini only re-ranks provided candidates)
+
+The local matcher runs first, scoring data-backed problems against selected symptoms, English/Hindi keyword hits, crop, and stage. It shows the local result without waiting for the network. If online, the app can send the transcript, selected symptoms, crop, and up to five local candidates to `/.netlify/functions/diagnose`. Gemini can only choose or re-rank those candidates, or respond unsure; it cannot introduce a new problem. The request times out after eight seconds and failure falls back to the local result.
+
+Photo analysis is a separate online step. The function extracts structured observations; the farmer confirms them, then local matching runs again.
 
 ## Offline behaviour
 
-The service worker caches the app shell and seed JSON data. After the first successful load, the local symptom matcher and stage checklist work without a connection. Photo check and Gemini re-ranking need internet; photo controls are hidden while offline and the app explains why. Voice input is browser-dependent and may need internet. The Online/Offline badge reflects the browser's network status, which may not detect every failed request.
+After the app has loaded successfully once, the service worker caches the app shell, matcher, and `/data` files. Local symptom matching and stage guidance then work offline. Gemini and photo check require internet; photo controls are hidden with an offline explanation. Browser speech recognition is browser-dependent and may itself require internet, so tapping symptoms and typing remain the reliable offline options. The network badge reflects browser connectivity and cannot guarantee that every request will succeed.
 
-## Safety, limits, and data
+## Safety
 
-- This app does not confirm a disease and must not replace local agricultural advice.
-- It does not provide pesticide brands or doses. For chemical decisions, consult a local Krishi Vigyan Kendra (KVK).
-- Call the Kisan Call Centre for support, especially if damage is spreading quickly or severe.
-- The included seed data is deliberately small: four crops, eight symptom cards, six example problems, and three stage rows. It is not a complete or locally validated crop guide.
-- Photo observations can be wrong or unclear. Review them before accepting; use tap matching if the photo check is unavailable.
-- Gemini requests are made only by the serverless function. Never put an API key in browser code or commit it to the repository.
-- Replacement files under `data/` must preserve the field shapes and cross-referenced IDs used by the app:
-  - `crops.json`: `id`, `name.en`
-  - `symptoms.json`: `id`, `emoji`, `name.en`, `keywords.en`
-  - `problems.json`: `id`, `crop_ids`, `stage_ids`, `symptom_ids`, `keywords.en`, `name.en`, `field_look_for.en`, and `check_today`, `safe_steps`, `do_not` lists containing `{ "en": "..." }`
-  - `stage_guidance.json`: `id`, `name.en`, `crop_ids`, `days_since_sowing.min/max`, `checklist`, and `inspect_problem_ids`
-  - `escalation.json`: Kisan Call Centre name and phone, escalation guidance, and chemical-safety text
+- Every result says: **“This is an AI guess, not confirmed.”** It is not a diagnosis.
+- No pesticide brands or doses are provided. Consult a local Krishi Vigyan Kendra (KVK) for chemical decisions.
+- Escalate uncertain or serious problems to a KVK or call the Kisan Call Centre at **1800-180-1551**.
+- Photo observations and matching can be wrong. Check the plant in the field and seek local expert advice.
 
-## Run locally
+## Data sources and evidence levels
 
-Requirements: Node.js 18 or newer and the Netlify CLI.
+The current data files contain 8 symptom cards, 51 problem records, and 28 stage-guidance rows. Problem records carry source metadata and an evidence label: `documented_icar`, `documented_other`, or `needs_validation`. These labels describe the supplied data; they are not an independent review or a guarantee that guidance transfers to every local field. Review the linked sources and validate advice with Bihar agricultural experts before expanding use.
 
-1. Clone the repository and open its directory.
-2. Create a local `.env` file (it is ignored by Git):
+## Accessibility
 
-   ```dotenv
-   GEMINI_API_KEY=your_gemini_api_key
-   GEMINI_MODEL=gemini-2.5-flash
-   ```
+The page declares English as its language, provides a skip link, labelled controls, keyboard-visible focus, live result/network announcements, and symptom toggle states. Controls are sized for touch, contrast is designed for WCAG AA, and reduced-motion preferences are respected. Labels stay short and visual symptom cards supplement text.
 
-   `GEMINI_MODEL` is optional; the function defaults to `gemini-2.5-flash`. Do not share or commit `.env`.
+## Security
 
-3. Install or run the Netlify CLI and start the local site:
+Gemini credentials are read only by the Netlify function through `GEMINI_API_KEY`; `GEMINI_MODEL` can select the model. The function accepts POST requests, applies request and text limits, validates inputs, and returns generic errors without logging user text or keys. Netlify response headers include a restrictive Content Security Policy and standard security headers. User-provided text is rendered as text, not HTML. Keep `.env` private; `.env.example` contains variable names with empty values only.
+
+## Testing
+
+Run the Node built-in matcher tests from the project root:
+
+```sh
+npm test
+```
+
+The tests cover symptom-only matching, English and Hindi keywords, crop filtering, empty low-confidence results, and urgency ordering. No test dependencies are installed.
+
+## Setup and env vars
+
+Requirements: Node.js 18 or newer. Tests need no install. For the Netlify function locally:
+
+1. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and optionally `GEMINI_MODEL`. The function defaults to `gemini-2.5-flash` when no model is configured.
+2. Install the Netlify CLI if needed and run:
 
    ```sh
    npm install -g netlify-cli
    netlify dev
    ```
 
-   Open the local URL printed by Netlify. Without an API key, local matching and stage guidance still work; online checks will be unavailable.
+`netlify.toml` sets the site root and `netlify/functions` directory; there is no build step. Do not put credentials in client files or commit `.env`.
 
-For a static-only preview, run `python -m http.server 8080` from the project directory and open `http://localhost:8080`. Static preview does not run the Netlify function.
+## Limitations and next steps
 
-## Deploy
+The data is not comprehensive or independently field-validated. Matching and image interpretation can be uncertain; speech support varies across browsers, and offline speech is not guaranteed. Add locally reviewed data and real phone/desktop screenshots after deployment. Test the live service in airplane mode and verify the function with the deployment's environment variables.
 
-`netlify.toml` configures the project root as the publish directory and `netlify/functions` as the functions directory; no build step is required. Connect the repository to Netlify, set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in the site's environment-variable settings, then deploy. Keep the key server-side.
+## Live demo link
 
-Source repository: [github.com/sauravk00417-hub/CropSarthi](https://github.com/sauravk00417-hub/CropSarthi). A Netlify site has not been created; after setting it up from the dashboard, add its deployed URL here.
+**Pending:** no deployed Netlify URL has been confirmed yet. Connect the public repository to Netlify, configure the environment variables, and add the resulting URL here.
 
-## Screenshots
+Repository: [github.com/sauravk00417-hub/CropSarthi](https://github.com/sauravk00417-hub/CropSarthi)
 
-The app was checked in the integrated browser at phone and desktop widths, but screenshot files were not available to save into this workspace. Add committed captures such as `screenshots/phone.png` and `screenshots/desktop.png` after creating the Netlify site; do not use mockups as screenshots.
-
-## LinkedIn draft
+## LinkedIn post draft
 
 ```text
 Built a lightweight crop-health helper for Bihar farmers using plain HTML, CSS, and JavaScript.
-It matches field symptoms locally, so the core check and stage guidance work offline after first load.
+It matches field symptoms locally, so symptom checks and stage guidance work offline after the first load.
 Farmers can optionally use voice input or confirm observations extracted from a crop photo.
-Online AI suggestions are limited to supplied candidates, with clear uncertainty and KVK-first safety guidance.
+Online AI suggestions can only re-rank supplied candidates, with clear uncertainty and KVK-first safety guidance.
 Looking for feedback from farmers, agriculture experts, and Bihar's farming community.
 ```

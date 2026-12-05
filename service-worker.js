@@ -1,8 +1,9 @@
-const CACHE_NAME = "bihar-crop-helper-v6";
+const CACHE_NAME = "bihar-crop-helper-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./matcher.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",

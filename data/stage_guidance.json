@@ -1,93 +1,311 @@
+
 [
   {
-    "id": "early",
-    "name": {
-      "en": "Early growth"
-    },
-    "crop_ids": [
-      "rice",
-      "wheat",
-      "maize",
-      "potato"
-    ],
-    "days_since_sowing": {
-      "min": 0,
-      "max": 30
-    },
-    "checklist": [
-      {
-        "en": "Check whether seedlings are emerging evenly."
-      },
-      {
-        "en": "Look for missing plants, feeding damage, or standing water."
-      }
-    ],
-    "inspect_problem_ids": [
-      "rice_stem_borer",
-      "maize_fall_armyworm"
-    ]
+    "crop": "wheat",
+    "stage": "sowing_and_establishment",
+    "days_after_sowing_range": "0-20",
+    "watch_problem_ids": ["wheat_late_sowing", "wheat_nitrogen_deficiency", "wheat_zinc_deficiency"],
+    "tasks": ["Use locally recommended seed and sowing time.", "Check uniform germination.", "Inspect soil moisture.", "Record sowing date and fertilizer history."],
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
   },
   {
-    "id": "vegetative",
-    "name": {
-      "en": "Leaf and stem growth"
-    },
-    "crop_ids": [
-      "rice",
-      "wheat",
-      "maize",
-      "potato"
-    ],
-    "days_since_sowing": {
-      "min": 31,
-      "max": 75
-    },
-    "checklist": [
-      {
-        "en": "Check leaf colour and both sides of a few leaves."
-      },
-      {
-        "en": "Look for spots, holes, wilting, or uneven growth."
-      }
-    ],
-    "inspect_problem_ids": [
-      "rice_leaf_blast",
-      "rice_bacterial_leaf_blight",
-      "rice_stem_borer",
-      "wheat_yellow_rust",
-      "maize_fall_armyworm",
-      "potato_late_blight"
-    ]
+    "crop": "wheat",
+    "stage": "crown_root_initiation",
+    "days_after_sowing_range": "20-25",
+    "watch_problem_ids": ["wheat_cri_water_stress", "wheat_nitrogen_deficiency", "wheat_waterlogging"],
+    "tasks": ["Check soil moisture near roots.", "Prioritise first irrigation if soil is dry.", "Avoid standing water.", "Inspect early tiller development."],
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
   },
   {
-    "id": "reproductive",
-    "name": {
-      "en": "Flowering or grain / tuber formation"
-    },
-    "crop_ids": [
-      "rice",
-      "wheat",
-      "maize",
-      "potato"
-    ],
-    "days_since_sowing": {
-      "min": 76,
-      "max": 180
-    },
-    "checklist": [
-      {
-        "en": "Check flowers, grain heads, or tubers for normal development."
-      },
-      {
-        "en": "Note lodging, new leaf damage, or rapid spread of spots."
-      }
-    ],
-    "inspect_problem_ids": [
-      "rice_leaf_blast",
-      "rice_bacterial_leaf_blight",
-      "rice_stem_borer",
-      "wheat_yellow_rust",
-      "potato_late_blight"
-    ]
+    "crop": "wheat",
+    "stage": "active_tillering",
+    "days_after_sowing_range": "25-55",
+    "watch_problem_ids": ["wheat_nitrogen_deficiency", "wheat_zinc_deficiency", "wheat_spot_blotch", "wheat_aphids"],
+    "tasks": ["Count healthy tillers.", "Check older and younger leaves.", "Inspect for leaf spots and insects.", "Use balanced nutrition based on recommendations."],
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "crop": "wheat",
+    "stage": "stem_extension_and_booting",
+    "days_after_sowing_range": "55-90",
+    "watch_problem_ids": ["wheat_yellow_rust", "wheat_spot_blotch", "wheat_aphids", "wheat_waterlogging"],
+    "tasks": ["Inspect leaves for rust stripes.", "Check crop for foliar blight.", "Monitor insects on leaves and stems.", "Check irrigation requirement."],
+    "source": {
+      "title": "Stripe Rust (Yellow Rust) of Wheat control in major wheat growing states",
+      "url": "https://www.icar.gov.in/en/node/5291"
+    }
+  },
+  {
+    "crop": "wheat",
+    "stage": "flowering_and_grain_filling",
+    "days_after_sowing_range": "90-120",
+    "watch_problem_ids": ["wheat_terminal_heat", "wheat_aphids", "wheat_spot_blotch"],
+    "tasks": ["Monitor flowering and grain formation.", "Check for early drying.", "Maintain suitable soil moisture.", "Observe grain filling and insect damage."],
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "crop": "winter_maize",
+    "stage": "germination_and_seedling",
+    "days_after_sowing_range": "0-20",
+    "watch_problem_ids": ["maize_waterlogging", "maize_nutrient_deficiency", "maize_stem_borer"],
+    "tasks": ["Check plant population.", "Remove water stagnation.", "Inspect seedlings for missing plants.", "Check for early stem damage."],
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "crop": "winter_maize",
+    "stage": "whorl_and_vegetative",
+    "days_after_sowing_range": "20-55",
+    "watch_problem_ids": ["maize_fall_armyworm", "maize_stem_borer", "maize_nutrient_deficiency", "maize_waterlogging"],
+    "tasks": ["Open and inspect maize whorls.", "Look for caterpillars and droppings.", "Check for dead hearts.", "Maintain field drainage."],
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "crop": "winter_maize",
+    "stage": "flowering_and_cob_development",
+    "days_after_sowing_range": "55-100",
+    "watch_problem_ids": ["maize_nutrient_deficiency", "maize_waterlogging", "maize_stem_borer"],
+    "tasks": ["Check tassels and silks.", "Observe cob development.", "Prevent water stagnation.", "Check plant lodging and nutrient symptoms."],
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "crop": "potato",
+    "stage": "planting_and_emergence",
+    "days_after_sowing_range": "0-25",
+    "watch_problem_ids": ["potato_black_scurf", "potato_waterlogging", "potato_frost"],
+    "tasks": ["Inspect seed tubers before planting.", "Check emergence uniformity.", "Maintain suitable drainage.", "Monitor cold and frost warnings."],
+    "source": {
+      "title": "IPM schedules for potato diseases",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/Aicrpshort.pdf"
+    }
+  },
+  {
+    "crop": "potato",
+    "stage": "vegetative_growth",
+    "days_after_sowing_range": "25-50",
+    "watch_problem_ids": ["potato_late_blight", "potato_early_blight", "potato_frost"],
+    "tasks": ["Inspect lower leaves regularly.", "Look for dark lesions and white growth.", "Check for frost injury.", "Remove badly infected foliage where practical."],
+    "source": {
+      "title": "Potato late blight and its management",
+      "url": "https://icar.gov.in/sites/default/files/2022-06/IH-November-December-2019.pdf"
+    }
+  },
+  {
+    "crop": "potato",
+    "stage": "tuber_formation_and_bulking",
+    "days_after_sowing_range": "50-100",
+    "watch_problem_ids": ["potato_late_blight", "potato_early_blight", "potato_frost"],
+    "tasks": ["Check foliage and tuber development.", "Monitor disease spread.", "Maintain suitable soil moisture.", "Avoid exposing developing tubers."],
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "crop": "mustard",
+    "stage": "establishment",
+    "days_after_sowing_range": "0-25",
+    "watch_problem_ids": ["mustard_alternaria", "sulphur_deficiency"],
+    "tasks": ["Check germination and plant population.", "Inspect young leaves.", "Review soil nutrient history.", "Remove weeds early."],
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "crop": "mustard",
+    "stage": "vegetative_growth",
+    "days_after_sowing_range": "25-50",
+    "watch_problem_ids": ["mustard_alternaria", "mustard_white_rust", "mustard_powdery_mildew"],
+    "tasks": ["Inspect both leaf surfaces.", "Check for white pustules.", "Look for dark circular spots.", "Remove severely infected debris."],
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "crop": "mustard",
+    "stage": "flowering_and_pod_formation",
+    "days_after_sowing_range": "50-100",
+    "watch_problem_ids": ["mustard_aphids", "mustard_alternaria", "mustard_white_rust"],
+    "tasks": ["Inspect flower clusters for aphids.", "Protect natural predators.", "Check leaves and pods for disease.", "Monitor pod formation."],
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "crop": "lentil",
+    "stage": "seedling_and_vegetative",
+    "days_after_sowing_range": "0-45",
+    "watch_problem_ids": ["lentil_wilt", "lentil_rust", "drought_stress", "waterlogging_stress"],
+    "tasks": ["Check germination and plant stand.", "Remove severely wilted plants.", "Check root health.", "Avoid water stagnation."],
+    "source": {
+      "title": "ICAR – Bihar agricultural constraints and crop diversification",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "crop": "lentil",
+    "stage": "flowering_and_pod_formation",
+    "days_after_sowing_range": "45-100",
+    "watch_problem_ids": ["lentil_rust", "lentil_wilt", "drought_stress"],
+    "tasks": ["Inspect leaves for rust spots.", "Check flowers and pods.", "Maintain suitable soil moisture.", "Remove diseased plants where practical."],
+    "source": {
+      "title": "ICAR – Bihar agricultural constraints and crop diversification",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "crop": "gram",
+    "stage": "vegetative_growth",
+    "days_after_sowing_range": "0-45",
+    "watch_problem_ids": ["lentil_wilt", "drought_stress", "waterlogging_stress"],
+    "tasks": ["Inspect plant growth.", "Check for wilting and root problems.", "Keep field free from weeds.", "Avoid excessive irrigation."],
+    "source": {
+      "title": "ICAR – Bihar agricultural constraints and crop diversification",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "crop": "gram",
+    "stage": "flowering_and_pod_filling",
+    "days_after_sowing_range": "45-110",
+    "watch_problem_ids": ["gram_pod_borer", "lentil_wilt", "drought_stress"],
+    "tasks": ["Inspect flowers and young pods.", "Handpick visible caterpillars.", "Check fresh pod holes.", "Protect natural enemies."],
+    "source": {
+      "title": "ICAR – Agricultural research and crop protection",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "crop": "tomato",
+    "stage": "nursery_and_transplanting",
+    "days_after_sowing_range": "0-35",
+    "watch_problem_ids": ["winter_vegetable_damping_off", "tomato_bacterial_wilt", "tomato_fusarium_wilt"],
+    "tasks": ["Use healthy seedlings.", "Keep nursery beds well drained.", "Remove collapsed seedlings.", "Check roots before transplanting."],
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "crop": "tomato",
+    "stage": "flowering_and_fruiting",
+    "days_after_sowing_range": "35-110",
+    "watch_problem_ids": ["tomato_fruit_borer", "tomato_bacterial_wilt", "tomato_fusarium_wilt"],
+    "tasks": ["Inspect flowers and fruits.", "Remove damaged fruits.", "Check for sudden wilting.", "Maintain field hygiene."],
+    "source": {
+      "title": "ICAR – Landmark Varieties: Tomato disease resistance",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "crop": "brinjal",
+    "stage": "vegetative_growth",
+    "days_after_sowing_range": "0-45",
+    "watch_problem_ids": ["brinjal_fusarium_wilt", "brinjal_shoot_fruit_borer", "winter_vegetable_damping_off"],
+    "tasks": ["Inspect nursery and roots.", "Check young shoots for wilting.", "Remove affected plant parts.", "Monitor insect entry holes."],
+    "source": {
+      "title": "ICAR – Landmark Varieties",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "crop": "brinjal",
+    "stage": "flowering_and_fruiting",
+    "days_after_sowing_range": "45-120",
+    "watch_problem_ids": ["brinjal_shoot_fruit_borer", "brinjal_fusarium_wilt"],
+    "tasks": ["Remove damaged shoots and fruits.", "Inspect fruits for holes.", "Check plants for wilt.", "Maintain clean field surroundings."],
+    "source": {
+      "title": "ICAR – Landmark Varieties",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "crop": "cauliflower",
+    "stage": "nursery_and_transplanting",
+    "days_after_sowing_range": "0-35",
+    "watch_problem_ids": ["winter_vegetable_damping_off", "cauliflower_black_rot"],
+    "tasks": ["Use healthy seedlings.", "Maintain nursery drainage.", "Remove infected seedlings.", "Clean tools and containers."],
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "crop": "cabbage",
+    "stage": "vegetative_and_head_formation",
+    "days_after_sowing_range": "25-100",
+    "watch_problem_ids": ["cabbage_diamondback_moth", "cabbage_alternaria", "cauliflower_black_rot"],
+    "tasks": ["Inspect undersides of leaves.", "Remove caterpillars where practical.", "Check for dark leaf spots.", "Protect developing heads."],
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "crop": "rice",
+    "stage": "nursery_and_transplanting",
+    "days_after_sowing_range": "0-30",
+    "watch_problem_ids": ["rice_zinc_deficiency", "rice_yellow_stem_borer", "rice_submergence_stress"],
+    "tasks": ["Use healthy seedlings.", "Inspect nursery for insects.", "Check field drainage.", "Record transplanting date."],
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "crop": "rice",
+    "stage": "tillering",
+    "days_after_sowing_range": "30-65",
+    "watch_problem_ids": ["rice_bacterial_leaf_blight", "rice_sheath_blight", "rice_brown_planthopper", "rice_zinc_deficiency"],
+    "tasks": ["Inspect leaf tips and sheaths.", "Check lower stems for insects.", "Look for rusty leaves.", "Avoid excessive nitrogen."],
+    "source": {
+      "title": "Scientists provide tips for Correcting Micronutrient Deficiencies in Paddy",
+      "url": "https://icar.gov.in/en/node/2755"
+    }
+  },
+  {
+    "crop": "rice",
+    "stage": "heading_and_grain_filling",
+    "days_after_sowing_range": "65-110",
+    "watch_problem_ids": ["rice_false_smut", "rice_yellow_stem_borer", "rice_sheath_blight", "rice_brown_planthopper"],
+    "tasks": ["Inspect panicles for smut balls.", "Look for white empty ears.", "Check lower plant bases.", "Monitor grain development."],
+    "source": {
+      "title": "ICAR Sixth Dean's Committee Report – Rice diseases",
+      "url": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf"
+    }
+  },
+  {
+    "crop": "rice",
+    "stage": "post_flood_recovery",
+    "days_after_sowing_range": "after_flood_recession",
+    "watch_problem_ids": ["rice_submergence_stress", "flood_crop_death", "flood_waterlogging", "flood_nutrient_loss", "flood_post_flood_weeds", "rice_swarming_caterpillar"],
+    "tasks": ["Record flood duration and water depth.", "Separate surviving and dead plants.", "Restore safe drainage.", "Ask KVK about recovery or alternate crops."],
+    "source": {
+      "title": "Agricultural Resilience in Flood-prone Areas through Post-flood Crop Management and IBFI",
+      "url": "https://www.icar.gov.in/hi/node/5304"
+    }
   }
 ]

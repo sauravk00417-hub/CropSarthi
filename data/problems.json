@@ -1,297 +1,1227 @@
+
 [
   {
-    "id": "rice_leaf_blast",
-    "crop_ids": [
-      "rice"
-    ],
-    "stage_ids": [
-      "vegetative",
-      "reproductive"
-    ],
-    "symptom_ids": [
-      "brown_spots",
-      "leaf_drying"
-    ],
-    "keywords": {
-      "en": [
-        "rice blast",
-        "diamond-shaped spots",
-        "leaf blast"
-      ]
-    },
-    "name": {
-      "en": "Possible rice blast"
-    },
-    "field_look_for": {
-      "en": "Look for grey-centred, dark-edged spots on leaves and note how many plants are affected."
-    },
-    "check_today": [
-      {
-        "en": "Check several plants in different parts of the field."
-      },
-      {
-        "en": "Note whether spots are spreading to new leaves."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Keep a photo and note the date and field area affected."
-      },
-      {
-        "en": "Ask your KVK for advice before using any chemical."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not spray or mix chemicals based on this guess."
-      }
-    ],
-    "urgency": "watch"
-  },
-  {
-    "id": "rice_bacterial_leaf_blight",
-    "crop_ids": [
-      "rice"
-    ],
-    "stage_ids": [
-      "vegetative",
-      "reproductive"
-    ],
-    "symptom_ids": [
-      "yellow_leaves",
-      "leaf_drying"
-    ],
-    "keywords": {
-      "en": [
-        "bacterial leaf blight",
-        "yellow leaf edge",
-        "water-soaked streak"
-      ]
-    },
-    "name": {
-      "en": "Possible bacterial leaf blight"
-    },
-    "field_look_for": {
-      "en": "Check whether yellowing starts at leaf tips or edges and moves inward."
-    },
-    "check_today": [
-      {
-        "en": "Inspect leaves on both healthy-looking and affected plants."
-      },
-      {
-        "en": "Record recent rain, flooding, or field work."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Avoid moving wet plant material between field areas."
-      },
-      {
-        "en": "Ask a local KVK to confirm the cause."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not treat yellow leaves as proof of this disease."
-      }
-    ],
-    "urgency": "watch"
-  },
-  {
-    "id": "rice_stem_borer",
-    "crop_ids": [
-      "rice"
-    ],
-    "stage_ids": [
-      "vegetative",
-      "reproductive"
-    ],
-    "symptom_ids": [
-      "stem_damage",
-      "leaf_drying"
-    ],
-    "keywords": {
-      "en": [
-        "stem borer",
-        "dead heart",
-        "white ear"
-      ]
-    },
-    "name": {
-      "en": "Possible rice stem borer damage"
-    },
-    "field_look_for": {
-      "en": "Look for a dead central shoot or pale, empty-looking panicles and check nearby plants."
-    },
-    "check_today": [
-      {
-        "en": "Open a few affected shoots and look for signs of boring."
-      },
-      {
-        "en": "Estimate how many plants show the same damage."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Take clear photos of the affected shoot and nearby plants."
-      },
-      {
-        "en": "Ask your KVK to identify the cause and local options."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not apply a pesticide without local expert advice."
-      }
-    ],
-    "urgency": "watch"
-  },
-  {
     "id": "wheat_yellow_rust",
-    "crop_ids": [
-      "wheat"
-    ],
-    "stage_ids": [
-      "vegetative",
-      "reproductive"
-    ],
-    "symptom_ids": [
-      "orange_patches",
-      "yellow_leaves"
-    ],
-    "keywords": {
-      "en": [
-        "yellow rust",
-        "stripe rust",
-        "orange pustules"
-      ]
-    },
-    "name": {
-      "en": "Possible wheat yellow rust"
-    },
-    "field_look_for": {
-      "en": "Look for yellow-orange lines or powdery marks along wheat leaves."
-    },
-    "check_today": [
-      {
-        "en": "Check several rows, including the field edges."
-      },
-      {
-        "en": "See whether marks rub off as coloured powder."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Photograph leaves from affected and unaffected areas."
-      },
-      {
-        "en": "Contact your KVK promptly if the marks are spreading."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not use a chemical from an unverified recommendation."
-      }
-    ],
-    "urgency": "today"
+    "crop": "wheat",
+    "name_en": "Yellow rust",
+    "name_hi": "पीला रतुआ",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["tillering", "stem_extension", "heading"],
+    "symptom_ids": ["yellow_leaves", "leaf_spots"],
+    "keywords_en": ["yellow rust", "yellow powder", "yellow stripes"],
+    "keywords_hi": ["पीला रतुआ", "patta peela", "peeli dhari", "peela powder"],
+    "look_for": "Yellow-orange powder appears in long stripes along wheat leaves, often under cool and moist weather.",
+    "not_to_confuse_with": ["wheat_zinc_deficiency", "wheat_nitrogen_deficiency", "wheat_spot_blotch"],
+    "check_today": ["Inspect lower and middle leaves.", "Look for yellow powder in rows.", "Check whether nearby plants have similar stripes."],
+    "safe_actions": ["Inspect the field regularly.", "Avoid unnecessary dense growth and excess nitrogen.", "Remove badly affected isolated plants where practical.", "Contact KVK promptly for confirmation and registered treatment advice."],
+    "avoid": ["Do not diagnose every yellow leaf as rust.", "Do not apply an unverified fungicide."],
+    "escalate_when": "Yellow powder stripes are spreading to new plants or several patches are appearing.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Stripe Rust (Yellow Rust) of Wheat control in major wheat growing states",
+      "url": "https://www.icar.gov.in/en/node/5291"
+    }
+  },
+  {
+    "id": "wheat_spot_blotch",
+    "crop": "wheat",
+    "name_en": "Spot blotch and foliar blight",
+    "name_hi": "गेहूँ का पत्ती झुलसा रोग",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["tillering", "stem_extension", "heading", "grain_filling"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves"],
+    "keywords_en": ["spot blotch", "leaf blight", "brown patches"],
+    "keywords_hi": ["पत्ती झुलसा", "patta jal raha hai", "bhure dhabbe", "gehun ka rog"],
+    "look_for": "Brown elongated or oval spots develop on leaves and may join to form larger dead areas.",
+    "not_to_confuse_with": ["wheat_yellow_rust", "wheat_potassium_deficiency", "wheat_terminal_heat"],
+    "check_today": ["Check older lower leaves first.", "Look for brown spots with yellow edges.", "Check whether spots are spreading upwards."],
+    "safe_actions": ["Use healthy seed in future sowings.", "Maintain suitable crop spacing.", "Avoid excessive nitrogen.", "Remove heavily diseased crop residue after harvest.", "Ask KVK for confirmation and registered treatment advice."],
+    "avoid": ["Do not assume all brown leaf spots have the same cause.", "Do not repeat an unverified spray."],
+    "escalate_when": "Brown lesions spread across several leaves before flowering or grain filling.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "wheat_aphids",
+    "crop": "wheat",
+    "name_en": "Wheat aphids",
+    "name_hi": "गेहूँ का माहू",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["tillering", "flowering", "grain_filling"],
+    "symptom_ids": ["yellow_leaves", "holes_or_insects", "grain_or_ear_problem"],
+    "keywords_en": ["aphids", "small green insects", "sticky leaves"],
+    "keywords_hi": ["माहू", "चेपा", "छोटा हरा कीड़ा", "patta par keeda", "chipchipa patta"],
+    "look_for": "Small soft insects gather on leaves, stems or ears and suck plant sap.",
+    "not_to_confuse_with": ["wheat_nitrogen_deficiency", "wheat_yellow_rust"],
+    "check_today": ["Inspect ears and leaf undersides.", "Look for clusters of insects.", "Check for sticky honeydew and natural predators."],
+    "safe_actions": ["Avoid unnecessary broad insecticide use.", "Protect ladybird beetles and other natural enemies.", "Monitor infestation in several field locations.", "Consult KVK if colonies are increasing."],
+    "avoid": ["Do not spray only because a few insects are visible.", "Do not destroy beneficial insects."],
+    "escalate_when": "Large colonies are present on ears or plant growth and grain development are affected.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Management of Insect Pests",
+      "url": "https://nirca.icar.gov.in/farmers.php?page=insects"
+    }
+  },
+  {
+    "id": "wheat_late_sowing",
+    "crop": "wheat",
+    "name_en": "Late sowing and delayed crop establishment",
+    "name_hi": "गेहूँ की देर से बुवाई",
+    "category": "weather_stress",
+    "season": "rabi",
+    "stages": ["sowing", "germination", "tillering"],
+    "symptom_ids": ["stunted_growth", "grain_or_ear_problem"],
+    "keywords_en": ["late sowing", "short crop", "delayed wheat"],
+    "keywords_hi": ["देर से बुवाई", "late boya", "gehun chhota reh gaya", "kam tiller"],
+    "look_for": "Late-established wheat may have fewer tillers and less time for grain development.",
+    "not_to_confuse_with": ["wheat_nitrogen_deficiency", "wheat_wilt"],
+    "check_today": ["Record actual sowing date.", "Check plant population and tillers.", "Compare crop stage with neighbouring timely sown fields."],
+    "safe_actions": ["Use locally recommended late-sown varieties in future seasons.", "Complete field preparation quickly but properly.", "Maintain timely irrigation at critical stages.", "Seek local advice on remaining crop management."],
+    "avoid": ["Do not apply excessive nitrogen to compensate for delayed sowing.", "Do not assume a weak crop is infected."],
+    "escalate_when": "Crop is very uneven, has poor establishment or is approaching flowering with weak growth.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "wheat_terminal_heat",
+    "crop": "wheat",
+    "name_en": "Terminal heat stress",
+    "name_hi": "गेहूँ में अंतिम समय की गर्मी का तनाव",
+    "category": "weather_stress",
+    "season": "rabi",
+    "stages": ["flowering", "grain_filling", "maturity"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth", "grain_or_ear_problem"],
+    "keywords_en": ["heat stress", "early drying", "small grains"],
+    "keywords_hi": ["फसल जल्दी पकना", "dana chhota", "garam hawa", "bal jaldi sukhna"],
+    "look_for": "Warm weather during flowering and grain filling can shorten grain development and cause shrivelled grains.",
+    "not_to_confuse_with": ["wheat_nitrogen_deficiency", "wheat_spot_blotch", "wheat_drought"],
+    "check_today": ["Check weather and crop stage.", "Look for early drying of leaves.", "Inspect whether grains are filling normally."],
+    "safe_actions": ["Maintain suitable soil moisture where irrigation is available.", "Avoid water stress at flowering and grain filling.", "Follow local weather advisories."],
+    "avoid": ["Do not flood the field.", "Do not use extra fertilizer as an immediate cure for heat stress."],
+    "escalate_when": "Early maturity or shrivelled grain is widespread across the field.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "wheat_nitrogen_deficiency",
+    "crop": "wheat",
+    "name_en": "Nitrogen deficiency",
+    "name_hi": "नाइट्रोजन की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["tillering", "stem_extension"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["nitrogen deficiency", "pale wheat", "low tillering"],
+    "keywords_hi": ["नाइट्रोजन की कमी", "patta peela", "paudha halka peela", "tiller kam"],
+    "look_for": "Older leaves often turn pale yellow first and overall plant growth and tillering become weak.",
+    "not_to_confuse_with": ["wheat_yellow_rust", "wheat_spot_blotch", "wheat_zinc_deficiency"],
+    "check_today": ["Compare old and young leaves.", "Check crop growth across the field.", "Review fertilizer history and soil test."],
+    "safe_actions": ["Test soil if possible.", "Check whether fertilizer was applied evenly.", "Use balanced, locally recommended nutrition."],
+    "avoid": ["Do not apply nitrogen blindly.", "Do not confuse disease spots with general yellowing."],
+    "escalate_when": "Yellowing continues despite adequate moisture or occurs in large patches.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Kheti – February 2026",
+      "url": "https://icar.gov.in/sites/default/files/2026-02/Kheti_February_2026%20FINAL%20PRINT%20FILE.pdf"
+    }
+  },
+  {
+    "id": "wheat_zinc_deficiency",
+    "crop": "wheat",
+    "name_en": "Zinc deficiency",
+    "name_hi": "जिंक की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["tillering", "stem_extension"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["zinc deficiency", "small leaves", "interveinal yellowing"],
+    "keywords_hi": ["जिंक की कमी", "chhoti patti", "patti mein peela pan", "paudha bauna"],
+    "look_for": "Young leaves may show pale areas between green veins, small leaves and shortened plant growth.",
+    "not_to_confuse_with": ["wheat_nitrogen_deficiency", "wheat_spot_blotch"],
+    "check_today": ["Inspect young leaves.", "Check whether leaf veins remain green.", "Review soil test and previous zinc application."],
+    "safe_actions": ["Arrange soil testing.", "Use balanced nutrition based on soil results.", "Seek KVK guidance before correction."],
+    "avoid": ["Do not add zinc without checking field history and crop need."],
+    "escalate_when": "New leaves remain small and yellowing spreads across the field.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR Kheti – February 2026",
+      "url": "https://icar.gov.in/sites/default/files/2026-02/Kheti_February_2026%20FINAL%20PRINT%20FILE.pdf"
+    }
+  },
+  {
+    "id": "wheat_cri_water_stress",
+    "crop": "wheat",
+    "name_en": "Water stress at crown root initiation",
+    "name_hi": "गेहूँ में जड़ बनने के समय पानी की कमी",
+    "category": "water_stress",
+    "season": "rabi",
+    "stages": ["crown_root_initiation", "early_tillering"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["CRI irrigation", "dry soil", "weak roots"],
+    "keywords_hi": ["पहली सिंचाई", "जड़ बनने का समय", "pani ki kami", "khet sookh gaya"],
+    "look_for": "Dry soil around the young root zone may lead to weak tillering and poor crop establishment.",
+    "not_to_confuse_with": ["wheat_nitrogen_deficiency", "wheat_waterlogging"],
+    "check_today": ["Check soil moisture around roots.", "Confirm days after sowing.", "Check whether plants recover after cool hours."],
+    "safe_actions": ["Prioritise irrigation around crown root initiation when soil is dry.", "Keep irrigation uniform.", "Avoid excessive standing water."],
+    "avoid": ["Do not irrigate waterlogged fields.", "Do not use a fixed calendar without checking soil moisture."],
+    "escalate_when": "Young plants remain wilted and the soil is dry despite irrigation arrangements.",
+    "urgency": "act_today",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
   },
   {
     "id": "maize_fall_armyworm",
-    "crop_ids": [
-      "maize"
-    ],
-    "stage_ids": [
-      "early",
-      "vegetative"
-    ],
-    "symptom_ids": [
-      "holes_in_leaves",
-      "stem_damage"
-    ],
-    "keywords": {
-      "en": [
-        "fall armyworm",
-        "windowpane damage",
-        "frass",
-        "ragged holes"
-      ]
-    },
-    "name": {
-      "en": "Possible fall armyworm damage"
-    },
-    "field_look_for": {
-      "en": "Look inside the whorl for fresh leaf damage and sawdust-like material; check multiple plants."
-    },
-    "check_today": [
-      {
-        "en": "Inspect the whorl gently on a few affected plants."
-      },
-      {
-        "en": "Record how much of the field has similar damage."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Take a close photo and show it to a local agriculture worker or KVK."
-      },
-      {
-        "en": "Follow local integrated pest-management guidance."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not put a chemical into the whorl without expert guidance."
-      }
-    ],
-    "urgency": "today"
+    "crop": "winter_maize",
+    "name_en": "Fall armyworm",
+    "name_hi": "फॉल आर्मीवर्म",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["seedling", "whorl", "vegetative"],
+    "symptom_ids": ["holes_or_insects", "stunted_growth"],
+    "keywords_en": ["fall armyworm", "whorl damage", "caterpillar"],
+    "keywords_hi": ["फॉल आर्मीवर्म", "पत्ते में छेद", "भुट्टे वाला कीड़ा", "makka mein keeda"],
+    "look_for": "Caterpillars feed inside the maize whorl, leaving ragged holes and sawdust-like droppings.",
+    "not_to_confuse_with": ["maize_stem_borer", "maize_nutrient_deficiency"],
+    "check_today": ["Open several whorls carefully.", "Look for caterpillars and fresh droppings.", "Check how many plants are damaged."],
+    "safe_actions": ["Handpick visible caterpillars where practical.", "Destroy heavily infested plant parts where appropriate.", "Keep fields free from volunteer maize plants.", "Use field scouting and seek KVK IPM advice."],
+    "avoid": ["Do not pour unknown liquids into whorls.", "Do not apply unregistered chemicals."],
+    "escalate_when": "Fresh damage appears on many plants or growing points are destroyed.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "id": "maize_stem_borer",
+    "crop": "winter_maize",
+    "name_en": "Maize stem borer",
+    "name_hi": "मक्का का तना छेदक",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "stem_extension"],
+    "symptom_ids": ["holes_or_insects", "wilting", "stunted_growth"],
+    "keywords_en": ["stem borer", "dead heart", "stem holes"],
+    "keywords_hi": ["तना छेदक", "तने में छेद", "बीच का पत्ता सूखना", "makka ka tana sookhna"],
+    "look_for": "Larvae bore into stems; central leaves may dry or pull out easily.",
+    "not_to_confuse_with": ["maize_fall_armyworm", "maize_waterlogging"],
+    "check_today": ["Inspect central shoots.", "Look for holes and frass on stems.", "Split an affected stem to check for larvae."],
+    "safe_actions": ["Remove and destroy badly infested crop residues.", "Maintain field hygiene.", "Monitor new damage and ask KVK for confirmation."],
+    "avoid": ["Do not confuse drought wilting with dead-heart damage."],
+    "escalate_when": "Several plants show dead hearts or stem tunnelling.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "id": "maize_waterlogging",
+    "crop": "winter_maize",
+    "name_en": "Waterlogging",
+    "name_hi": "मक्का के खेत में जलभराव",
+    "category": "water_stress",
+    "season": "rabi",
+    "stages": ["germination", "seedling", "vegetative"],
+    "symptom_ids": ["flooded_field", "yellow_leaves", "wilting"],
+    "keywords_en": ["waterlogging", "standing water", "root damage"],
+    "keywords_hi": ["जलभराव", "खेत में पानी भर गया", "jad sad gaya", "makka peela"],
+    "look_for": "Standing water and oxygen-poor soil cause yellowing, weak roots and plant death.",
+    "not_to_confuse_with": ["maize_nutrient_deficiency", "maize_stem_borer"],
+    "check_today": ["Check standing water and drainage outlets.", "Inspect roots for softness or rotting.", "Mark low-lying damaged patches."],
+    "safe_actions": ["Open safe drainage channels.", "Remove water without causing erosion.", "Avoid entering unstable flooded fields.", "Recheck crop survival after water recedes."],
+    "avoid": ["Do not add fertilizer to severely waterlogged soil.", "Do not confuse waterlogging with simple nutrient shortage."],
+    "escalate_when": "Water remains standing or plants continue dying after drainage.",
+    "urgency": "act_today",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "id": "maize_nutrient_deficiency",
+    "crop": "winter_maize",
+    "name_en": "Maize nutrient deficiency",
+    "name_hi": "मक्का में पोषक तत्वों की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "flowering"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["pale maize", "nutrient shortage", "purple leaves"],
+    "keywords_hi": ["मक्का पीला", "पत्ता बैंगनी", "बढ़वार कम", "khad ki kami"],
+    "look_for": "Uneven pale or discoloured leaves and weak growth may indicate nutrient shortage, but symptoms overlap with root stress.",
+    "not_to_confuse_with": ["maize_waterlogging", "maize_fall_armyworm"],
+    "check_today": ["Compare affected and healthy plants.", "Inspect leaf age and colour pattern.", "Check soil moisture and fertilizer history."],
+    "safe_actions": ["Arrange soil testing.", "Correct drainage first if soil is wet.", "Use balanced fertilizer based on local recommendations."],
+    "avoid": ["Do not apply a single nutrient without diagnosis."],
+    "escalate_when": "Symptoms cover large areas or persist after water stress is corrected.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
   },
   {
     "id": "potato_late_blight",
-    "crop_ids": [
-      "potato"
-    ],
-    "stage_ids": [
-      "vegetative",
-      "reproductive"
-    ],
-    "symptom_ids": [
-      "brown_spots",
-      "leaf_drying"
-    ],
-    "keywords": {
-      "en": [
-        "late blight",
-        "water-soaked spot",
-        "white growth underside"
-      ]
-    },
-    "name": {
-      "en": "Possible potato late blight"
-    },
-    "field_look_for": {
-      "en": "Check for rapidly spreading dark patches and pale growth under leaves, especially after wet weather."
-    },
-    "check_today": [
-      {
-        "en": "Inspect both sides of leaves in several parts of the field."
-      },
-      {
-        "en": "Note whether damage is spreading after rain or dew."
-      }
-    ],
-    "safe_steps": [
-      {
-        "en": "Keep affected plants separate from healthy planting material."
-      },
-      {
-        "en": "Seek prompt confirmation from your KVK."
-      }
-    ],
-    "do_not": [
-      {
-        "en": "Do not use this guess alone to decide a chemical treatment."
-      }
-    ],
-    "urgency": "today"
+    "crop": "potato",
+    "name_en": "Late blight",
+    "name_hi": "आलू का पछेती झुलसा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "tuber_formation", "tuber_bulking"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves", "wilting"],
+    "keywords_en": ["late blight", "water-soaked spots", "white fungal growth"],
+    "keywords_hi": ["पछेती झुलसा", "aaloo jal gaya", "bhure dhabbe", "safed rooi jaisa"],
+    "look_for": "Water-soaked pale spots become brown or black; white growth may appear underneath leaves in humid conditions.",
+    "not_to_confuse_with": ["potato_early_blight", "potato_frost"],
+    "check_today": ["Inspect lower leaves early morning.", "Turn affected leaves over for white growth.", "Check whether lesions spread quickly."],
+    "safe_actions": ["Remove badly infected foliage where practical.", "Avoid unnecessary overhead irrigation.", "Remove infected crop residues and volunteer potato plants.", "Contact KVK quickly if spread is rapid."],
+    "avoid": ["Do not save visibly diseased tubers as seed.", "Do not wait for the whole field to turn brown."],
+    "escalate_when": "Dark water-soaked lesions spread rapidly or white growth is visible.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Potato late blight and its management",
+      "url": "https://icar.gov.in/sites/default/files/2022-06/IH-November-December-2019.pdf"
+    }
+  },
+  {
+    "id": "potato_early_blight",
+    "crop": "potato",
+    "name_en": "Early blight",
+    "name_hi": "आलू का अगैती झुलसा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "tuber_formation", "tuber_bulking"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves"],
+    "keywords_en": ["early blight", "target spots", "brown rings"],
+    "keywords_hi": ["अगैती झुलसा", "gol bhure dhabbe", "patte par chakri", "aaloo ka rog"],
+    "look_for": "Older leaves develop brown circular spots with concentric rings, often resembling a target.",
+    "not_to_confuse_with": ["potato_late_blight", "potassium_deficiency"],
+    "check_today": ["Inspect older leaves.", "Look for ring-like markings.", "Check whether spots begin on lower foliage."],
+    "safe_actions": ["Remove heavily infected fallen leaves.", "Maintain crop hygiene.", "Avoid unnecessary leaf wetting.", "Seek confirmation if symptoms spread."],
+    "avoid": ["Do not treat all brown spots as late blight."],
+    "escalate_when": "Spots increase and lower foliage dries before tuber bulking.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "potato_frost",
+    "crop": "potato",
+    "name_en": "Frost and cold injury",
+    "name_hi": "आलू में पाला और ठंड से नुकसान",
+    "category": "weather_stress",
+    "season": "rabi",
+    "stages": ["vegetative", "tuber_formation", "tuber_bulking"],
+    "symptom_ids": ["wilting", "yellow_leaves", "leaf_spots"],
+    "keywords_en": ["frost injury", "cold damage", "black leaves"],
+    "keywords_hi": ["पाला पड़ गया", "ठंड से पत्ता काला", "aaloo jal gaya", "thand ka asar"],
+    "look_for": "After very cold nights, exposed leaves may become water-soaked, dark, limp or blackened.",
+    "not_to_confuse_with": ["potato_late_blight", "potato_early_blight"],
+    "check_today": ["Check recent minimum temperatures.", "Inspect exposed leaves and growing tips.", "Observe whether new growth remains healthy."],
+    "safe_actions": ["Follow local frost warnings.", "Maintain suitable soil moisture without flooding.", "Use locally advised protective practices.", "Wait to assess recovery before removing all damaged plants."],
+    "avoid": ["Do not assume black leaves always mean fungal disease.", "Do not irrigate heavily in frozen or waterlogged soil."],
+    "escalate_when": "Growing points and most foliage are damaged or tubers are exposed.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "potato_black_scurf",
+    "crop": "potato",
+    "name_en": "Black scurf",
+    "name_hi": "आलू का काला मस्सा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["planting", "seedling", "tuber_formation", "harvest"],
+    "symptom_ids": ["stunted_growth", "grain_or_ear_problem"],
+    "keywords_en": ["black scurf", "black tuber marks", "seed tuber disease"],
+    "keywords_hi": ["काले मस्से", "aaloo par kala daag", "बीज आलू खराब"],
+    "look_for": "Hard black crust-like fungal bodies stick to tuber skin and may affect emergence.",
+    "not_to_confuse_with": ["potato_late_blight"],
+    "check_today": ["Inspect seed tubers.", "Check whether black patches are raised and hard.", "Compare emergence in affected areas."],
+    "safe_actions": ["Select healthy, clean seed tubers.", "Avoid planting badly affected tubers.", "Rotate crops and manage crop residues.", "Seek seed-health advice."],
+    "avoid": ["Do not confuse soil stains with firmly attached black bodies."],
+    "escalate_when": "Many seed tubers carry black bodies or emergence is poor.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "IPM schedules for potato diseases",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/Aicrpshort.pdf"
+    }
+  },
+  {
+    "id": "mustard_aphids",
+    "crop": "mustard",
+    "name_en": "Mustard aphid",
+    "name_hi": "सरसों का माहू",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["flowering", "pod_formation", "pod_filling"],
+    "symptom_ids": ["holes_or_insects", "yellow_leaves", "grain_or_ear_problem"],
+    "keywords_en": ["mustard aphid", "aphid colony", "sticky flowers"],
+    "keywords_hi": ["सरसों का माहू", "चेपा", "फूल पर कीड़ा", "sarson chipchipa"],
+    "look_for": "Small insects gather on flower clusters and tender shoots, sucking sap and weakening pods.",
+    "not_to_confuse_with": ["mustard_nitrogen_deficiency", "mustard_alternaria"],
+    "check_today": ["Inspect flower clusters.", "Look for insect colonies.", "Check for honeydew and beneficial insects."],
+    "safe_actions": ["Monitor crop at flowering.", "Protect ladybird beetles and natural enemies.", "Remove heavily infested isolated shoots where practical.", "Seek KVK advice when colonies increase."],
+    "avoid": ["Do not spray during active pollinator visits without expert advice."],
+    "escalate_when": "Colonies cover flowering branches and pod formation is affected.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "id": "mustard_alternaria",
+    "crop": "mustard",
+    "name_en": "Alternaria blight",
+    "name_hi": "सरसों का अल्टरनेरिया झुलसा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "pod_formation"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves", "grain_or_ear_problem"],
+    "keywords_en": ["Alternaria blight", "dark circular spots", "pod spots"],
+    "keywords_hi": ["अल्टरनेरिया", "gol kala dhabbaa", "sarson patta jalna", "फली पर धब्बे"],
+    "look_for": "Dark brown circular lesions with ring-like patterns develop on leaves, stems or pods.",
+    "not_to_confuse_with": ["mustard_white_rust", "mustard_powdery_mildew"],
+    "check_today": ["Inspect older leaves.", "Look for concentric rings.", "Check stems and pods for dark lesions."],
+    "safe_actions": ["Remove heavily diseased crop debris after harvest.", "Use healthy seed.", "Avoid dense crop growth.", "Seek local disease confirmation."],
+    "avoid": ["Do not confuse every leaf spot with Alternaria."],
+    "escalate_when": "Lesions spread to upper leaves, branches or pods.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "id": "mustard_white_rust",
+    "crop": "mustard",
+    "name_en": "White rust",
+    "name_hi": "सरसों का सफेद रतुआ",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering"],
+    "symptom_ids": ["white_or_powdery", "leaf_spots"],
+    "keywords_en": ["white rust", "white pustules", "white blisters"],
+    "keywords_hi": ["सफेद रतुआ", "safed dane", "patte ke neeche safed daag"],
+    "look_for": "White raised pustules appear on leaf surfaces and may cause distorted flowering shoots.",
+    "not_to_confuse_with": ["mustard_powdery_mildew", "mustard_alternaria"],
+    "check_today": ["Turn leaves over.", "Check for raised white pustules.", "Inspect flowering shoots for distortion."],
+    "safe_actions": ["Remove severely affected isolated plants where practical.", "Maintain field hygiene.", "Seek KVK confirmation."],
+    "avoid": ["Do not identify ordinary white dust as white rust."],
+    "escalate_when": "White pustules spread or flowering shoots become distorted.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "West Bengal – ICAR: Rapeseed-mustard crop constraints",
+      "url": "https://www.icar.gov.in/en/node/17296"
+    }
+  },
+  {
+    "id": "mustard_powdery_mildew",
+    "crop": "mustard",
+    "name_en": "Powdery mildew",
+    "name_hi": "सरसों का चूर्णिल आसिता",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["flowering", "pod_formation"],
+    "symptom_ids": ["white_or_powdery", "yellow_leaves"],
+    "keywords_en": ["powdery mildew", "white powder", "dusty leaves"],
+    "keywords_hi": ["सफेद पाउडर", "safed dhool", "patta safed ho gaya"],
+    "look_for": "White powder-like fungal growth appears on leaf surfaces and may spread to other plant parts.",
+    "not_to_confuse_with": ["mustard_white_rust"],
+    "check_today": ["Inspect both sides of leaves.", "Check whether white growth looks powdery.", "Observe spread on nearby plants."],
+    "safe_actions": ["Improve air movement through suitable crop management.", "Remove severely affected plant debris.", "Seek confirmation before treatment."],
+    "avoid": ["Do not rub unknown deposits and assume they are disease."],
+    "escalate_when": "White growth spreads to flowers or pods.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR Kheti – Crop disease and nutrient research references",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "id": "lentil_wilt",
+    "crop": "lentil",
+    "name_en": "Fusarium wilt",
+    "name_hi": "मसूर का उकठा रोग",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "flowering"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["lentil wilt", "sudden drying", "root rot"],
+    "keywords_hi": ["मसूर उकठा", "paudha murjha gaya", "jad sadna", "masoor sookh raha"],
+    "look_for": "Individual plants turn yellow, wilt and may die; roots and lower stems can show discoloration.",
+    "not_to_confuse_with": ["lentil_drought", "lentil_waterlogging"],
+    "check_today": ["Inspect affected plants and roots.", "Compare healthy and diseased plants.", "Check soil moisture and field history."],
+    "safe_actions": ["Remove severely wilted plants with roots.", "Avoid moving infected soil between fields.", "Use healthy seed and crop rotation in future.", "Seek laboratory or KVK confirmation."],
+    "avoid": ["Do not diagnose from yellow leaves alone."],
+    "escalate_when": "Wilted plants appear in increasing patches or whole plants die.",
+    "urgency": "call_expert",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR – Plant disease research and agricultural technologies",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "id": "lentil_rust",
+    "crop": "lentil",
+    "name_en": "Lentil rust",
+    "name_hi": "मसूर का रतुआ",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "pod_formation"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves"],
+    "keywords_en": ["lentil rust", "orange pustules", "rust spots"],
+    "keywords_hi": ["मसूर रतुआ", "narangi daane", "patta par powder", "भूरे धब्बे"],
+    "look_for": "Rust-coloured raised pustules develop on leaves and stems.",
+    "not_to_confuse_with": ["lentil_wilt", "lentil_nutrient_deficiency"],
+    "check_today": ["Inspect both leaf surfaces.", "Look for raised rust-coloured spots.", "Check whether spots spread to stems."],
+    "safe_actions": ["Use healthy seed in future seasons.", "Remove crop debris after harvest.", "Seek expert confirmation."],
+    "avoid": ["Do not identify ordinary soil dust as rust."],
+    "escalate_when": "Pustules become widespread or foliage dries early.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR – Agricultural research and crop protection",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "id": "gram_pod_borer",
+    "crop": "gram",
+    "name_en": "Gram pod borer",
+    "name_hi": "चना का फली छेदक",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["flowering", "pod_formation", "pod_filling"],
+    "symptom_ids": ["holes_or_insects", "grain_or_ear_problem"],
+    "keywords_en": ["gram pod borer", "Helicoverpa", "damaged pods"],
+    "keywords_hi": ["चना फली छेदक", "फली में कीड़ा", "chana mein illi", "dana khaya hua"],
+    "look_for": "Caterpillars feed on flowers and pods; round holes and damaged developing grains may be visible.",
+    "not_to_confuse_with": ["gram_nutrient_deficiency"],
+    "check_today": ["Inspect flowers and pods.", "Look for caterpillars and fresh feeding holes.", "Check several plants across the field."],
+    "safe_actions": ["Handpick visible caterpillars.", "Install suitable bird perches where locally recommended.", "Use approved pheromone or other IPM monitoring methods.", "Protect natural enemies."],
+    "avoid": ["Do not spray without checking pest presence.", "Do not destroy beneficial insects."],
+    "escalate_when": "Fresh pod damage increases or many caterpillars are found.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Agricultural research and crop protection",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "id": "winter_vegetable_damping_off",
+    "crop": "winter_vegetables",
+    "name_en": "Damping-off",
+    "name_hi": "नर्सरी का गलन रोग",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["nursery", "germination", "seedling"],
+    "symptom_ids": ["wilting", "stunted_growth"],
+    "keywords_en": ["damping off", "seedling collapse", "nursery rot"],
+    "keywords_hi": ["पौध गलना", "nursery mein paudha gir gaya", "जड़ गलना", "बीज सड़ना"],
+    "look_for": "Seedlings rot near the soil line, become thin and fall over in wet nursery conditions.",
+    "not_to_confuse_with": ["tomato_bacterial_wilt", "tomato_fusarium_wilt"],
+    "check_today": ["Inspect the base of seedlings.", "Check whether nursery soil is too wet.", "Look for patches of fallen seedlings."],
+    "safe_actions": ["Improve nursery drainage.", "Avoid overcrowding.", "Remove fallen and infected seedlings.", "Use clean nursery trays and media."],
+    "avoid": ["Do not keep nursery beds continuously saturated."],
+    "escalate_when": "Seedling loss spreads across nursery beds or germination becomes poor.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "tomato_bacterial_wilt",
+    "crop": "tomato",
+    "name_en": "Bacterial wilt",
+    "name_hi": "टमाटर का जीवाणु मुरझान",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "fruiting"],
+    "symptom_ids": ["wilting", "yellow_leaves"],
+    "keywords_en": ["bacterial wilt", "sudden wilt", "tomato plant dying"],
+    "keywords_hi": ["टमाटर मुरझा गया", "paudha achanak jhuk gaya", "jad se rog", "tamatar sookh gaya"],
+    "look_for": "Plants may wilt rapidly while leaves initially remain green; bacterial ooze can sometimes be seen from cut stems.",
+    "not_to_confuse_with": ["tomato_fusarium_wilt", "tomato_drought"],
+    "check_today": ["Check soil moisture.", "Inspect roots and lower stems.", "Seek a bacterial wilt confirmation test."],
+    "safe_actions": ["Remove affected plants with roots.", "Do not move contaminated soil.", "Clean tools between affected and healthy areas.", "Rotate away from susceptible crops."],
+    "avoid": ["Do not replant immediately in infected spots without advice."],
+    "escalate_when": "Several plants wilt suddenly despite moist soil.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Landmark Varieties: Tomato disease resistance",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "id": "tomato_fusarium_wilt",
+    "crop": "tomato",
+    "name_en": "Fusarium wilt",
+    "name_hi": "टमाटर का फ्यूजेरियम उकठा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "fruiting"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["Fusarium wilt", "one-sided yellowing", "tomato wilt"],
+    "keywords_hi": ["फ्यूजेरियम", "एक तरफ पत्ता पीला", "tamatar murjhana", "paudha sookhna"],
+    "look_for": "Older leaves may yellow first, often on one side, followed by progressive wilting and vascular browning.",
+    "not_to_confuse_with": ["tomato_bacterial_wilt", "tomato_drought"],
+    "check_today": ["Inspect older leaves.", "Look for brown vascular tissue in a cut stem.", "Check whether soil is moist."],
+    "safe_actions": ["Remove severely affected plants.", "Clean tools and avoid moving infected soil.", "Use healthy seedlings.", "Rotate crops with locally suitable non-host crops."],
+    "avoid": ["Do not assume all wilting is Fusarium."],
+    "escalate_when": "Wilting increases despite adequate moisture and healthy roots in nearby plants.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Landmark Varieties: Tomato disease resistance",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "id": "tomato_fruit_borer",
+    "crop": "tomato",
+    "name_en": "Tomato fruit borer",
+    "name_hi": "टमाटर फल छेदक",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["flowering", "fruiting"],
+    "symptom_ids": ["holes_or_insects", "grain_or_ear_problem"],
+    "keywords_en": ["fruit borer", "fruit holes", "caterpillar inside tomato"],
+    "keywords_hi": ["फल में छेद", "tamatar mein illi", "फल छेदक", "tamatar kharab"],
+    "look_for": "Caterpillars bore into fruits, leaving holes and feeding damage.",
+    "not_to_confuse_with": ["tomato_fruit_rot"],
+    "check_today": ["Inspect damaged fruits.", "Look for caterpillars inside holes.", "Check flowers and young fruits."],
+    "safe_actions": ["Collect and destroy damaged fruits.", "Handpick caterpillars.", "Use suitable pheromone monitoring traps.", "Keep weeds and crop residues under control."],
+    "avoid": ["Do not leave damaged fruits in the field."],
+    "escalate_when": "Fresh fruit damage increases across several plants.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "brinjal_shoot_fruit_borer",
+    "crop": "brinjal",
+    "name_en": "Brinjal shoot and fruit borer",
+    "name_hi": "बैंगन का तना और फल छेदक",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "fruiting"],
+    "symptom_ids": ["holes_or_insects", "wilting", "grain_or_ear_problem"],
+    "keywords_en": ["shoot borer", "fruit borer", "drooping shoots"],
+    "keywords_hi": ["बैंगन का कीड़ा", "बैंगन में छेद", "tana sookh gaya", "phal mein illi"],
+    "look_for": "Young shoots droop and dry; fruits show entry holes and insect droppings.",
+    "not_to_confuse_with": ["brinjal_fusarium_wilt"],
+    "check_today": ["Inspect drooping shoots.", "Check fruits for holes and droppings.", "Look for larvae inside damaged plant parts."],
+    "safe_actions": ["Remove and destroy affected shoots and fruits regularly.", "Avoid leaving infested fruits on the ground.", "Maintain field hygiene.", "Use locally recommended IPM monitoring."],
+    "avoid": ["Do not compost infested fruits without proper treatment."],
+    "escalate_when": "New shoots and marketable fruits are repeatedly damaged.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Landmark Varieties and crop protection research",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "id": "brinjal_fusarium_wilt",
+    "crop": "brinjal",
+    "name_en": "Brinjal Fusarium wilt",
+    "name_hi": "बैंगन का उकठा रोग",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "fruiting"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["brinjal wilt", "plant drying", "root disease"],
+    "keywords_hi": ["बैंगन मुरझाना", "baingan ka paudha sookh gaya", "jad ka rog"],
+    "look_for": "Affected plants lose vigour, yellow and wilt; vascular browning may occur.",
+    "not_to_confuse_with": ["brinjal_shoot_fruit_borer", "brinjal_waterlogging"],
+    "check_today": ["Inspect roots and lower stems.", "Check soil moisture.", "Compare healthy and affected plants."],
+    "safe_actions": ["Remove dead plants and roots.", "Clean tools after handling diseased plants.", "Use healthy seedlings.", "Rotate crops based on KVK guidance."],
+    "avoid": ["Do not reuse soil from affected nursery beds without treatment advice."],
+    "escalate_when": "Wilt appears in expanding patches or several plants die.",
+    "urgency": "call_expert",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR – Landmark Varieties",
+      "url": "https://icar.gov.in/en/landmark-varieties"
+    }
+  },
+  {
+    "id": "cabbage_diamondback_moth",
+    "crop": "cabbage",
+    "name_en": "Diamondback moth",
+    "name_hi": "पत्ता गोभी का डायमंडबैक मॉथ",
+    "category": "pest",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "head_formation"],
+    "symptom_ids": ["holes_or_insects"],
+    "keywords_en": ["diamondback moth", "cabbage holes", "small green caterpillar"],
+    "keywords_hi": ["गोभी का कीड़ा", "patta mein chhed", "chhoti illi", "band gobhi kharab"],
+    "look_for": "Small caterpillars feed on cabbage leaves and create irregular holes or window-like patches.",
+    "not_to_confuse_with": ["cabbage_alternaria"],
+    "check_today": ["Inspect undersides of leaves.", "Look for small caterpillars.", "Check growing heads for hidden larvae."],
+    "safe_actions": ["Handpick caterpillars where practical.", "Remove heavily infested leaves.", "Use insect-proof nursery netting.", "Encourage natural enemies and seek IPM advice."],
+    "avoid": ["Do not repeatedly use the same insect-control method without checking effectiveness."],
+    "escalate_when": "Leaf damage increases or the developing cabbage head is attacked.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "cabbage_alternaria",
+    "crop": "cabbage",
+    "name_en": "Alternaria leaf spot",
+    "name_hi": "पत्ता गोभी का अल्टरनेरिया धब्बा",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["vegetative", "head_formation"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves"],
+    "keywords_en": ["Alternaria leaf spot", "dark leaf spots", "cabbage blight"],
+    "keywords_hi": ["गोभी में धब्बा", "kala dhabbaa", "patta jalna", "गोभी झुलसा"],
+    "look_for": "Dark circular spots with ring-like patterns may develop on cabbage leaves.",
+    "not_to_confuse_with": ["cabbage_diamondback_moth"],
+    "check_today": ["Inspect older leaves.", "Look for ring-shaped lesions.", "Check whether spots expand after wet weather."],
+    "safe_actions": ["Remove badly affected leaves.", "Avoid dense and wet foliage.", "Use healthy planting material.", "Maintain crop hygiene."],
+    "avoid": ["Do not confuse insect feeding holes with fungal lesions."],
+    "escalate_when": "Spots spread to inner leaves or the developing head.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "cauliflower_black_rot",
+    "crop": "cauliflower",
+    "name_en": "Black rot",
+    "name_hi": "फूलगोभी का काला सड़न रोग",
+    "category": "disease",
+    "season": "rabi",
+    "stages": ["nursery", "vegetative", "curd_formation"],
+    "symptom_ids": ["yellow_leaves", "leaf_spots", "wilting"],
+    "keywords_en": ["black rot", "V-shaped yellow lesions", "black veins"],
+    "keywords_hi": ["काला सड़न", "patti peeli", "kaali nas", "phool gobhi murjhana"],
+    "look_for": "Yellow V-shaped lesions may begin at leaf margins and darkening of leaf veins can occur.",
+    "not_to_confuse_with": ["cauliflower_nutrient_deficiency"],
+    "check_today": ["Inspect leaf margins.", "Look for dark veins.", "Check whether symptoms spread through the nursery."],
+    "safe_actions": ["Remove infected plants.", "Use clean seed and healthy nursery stock.", "Avoid overhead watering.", "Clean tools and containers."],
+    "avoid": ["Do not move infected seedlings to another field."],
+    "escalate_when": "Symptoms appear in many seedlings or move into developing plants.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Selected Agricultural Technologies – A Compendium",
+      "url": "https://icar.gov.in/sites/default/files/2023-02/Selected-Agricultural-Technologies-A%20Compendium.pdf"
+    }
+  },
+  {
+    "id": "rice_bacterial_leaf_blight",
+    "crop": "rice",
+    "name_en": "Bacterial leaf blight",
+    "name_hi": "धान का जीवाणु पत्ती झुलसा",
+    "category": "disease",
+    "season": "kharif",
+    "stages": ["tillering", "stem_extension", "heading"],
+    "symptom_ids": ["yellow_leaves", "leaf_spots", "wilting"],
+    "keywords_en": ["bacterial leaf blight", "yellow leaf edges", "leaf drying"],
+    "keywords_hi": ["धान झुलसा", "patta kinare se peela", "dhan ka patta sookhna", "झुलसा रोग"],
+    "look_for": "Yellow water-soaked streaks start near leaf tips or edges and extend down the leaf.",
+    "not_to_confuse_with": ["rice_sheath_blight", "rice_zinc_deficiency"],
+    "check_today": ["Inspect leaf tips and margins.", "Check whether lesions follow leaf veins.", "Look for spread after rain or wind."],
+    "safe_actions": ["Use resistant or tolerant local varieties where suitable.", "Avoid excess nitrogen.", "Maintain field sanitation.", "Seek KVK confirmation."],
+    "avoid": ["Do not move infected plant material to healthy fields."],
+    "escalate_when": "Leaf drying spreads rapidly or crop growth is severely affected.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Bihar – ICAR: State agricultural constraints and interventions",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "rice_sheath_blight",
+    "crop": "rice",
+    "name_en": "Sheath blight",
+    "name_hi": "धान का शीथ ब्लाइट",
+    "category": "disease",
+    "season": "kharif",
+    "stages": ["tillering", "stem_extension", "heading"],
+    "symptom_ids": ["leaf_spots", "yellow_leaves"],
+    "keywords_en": ["sheath blight", "oval lesions", "rice stem base disease"],
+    "keywords_hi": ["धान का शीथ रोग", "tane par dhabbaa", "patti ke neeche bhura daag"],
+    "look_for": "Oval greenish-grey or brown lesions appear on leaf sheaths near the water line and may spread upward.",
+    "not_to_confuse_with": ["rice_bacterial_leaf_blight", "rice_stem_borer"],
+    "check_today": ["Inspect lower leaf sheaths.", "Look near the water line.", "Check for expanding lesions inside dense crop patches."],
+    "safe_actions": ["Avoid excessive nitrogen.", "Maintain suitable plant spacing.", "Remove heavily infected crop residues after harvest.", "Seek expert diagnosis."],
+    "avoid": ["Do not leave infected straw in the next crop without proper residue management."],
+    "escalate_when": "Lesions spread from lower sheaths to upper leaves before heading.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Sixth Dean's Committee Report – Rice diseases",
+      "url": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf"
+    }
+  },
+  {
+    "id": "rice_false_smut",
+    "crop": "rice",
+    "name_en": "False smut",
+    "name_hi": "धान का मिथ्या कंड रोग",
+    "category": "disease",
+    "season": "kharif",
+    "stages": ["heading", "flowering", "grain_filling"],
+    "symptom_ids": ["grain_or_ear_problem"],
+    "keywords_en": ["false smut", "green balls", "rice grain disease"],
+    "keywords_hi": ["धान में हरी गांठ", "बालियों में हरा गोला", "dhan ka dana kharab"],
+    "look_for": "Individual grains in the panicle are replaced by swollen greenish or yellow-orange spore balls.",
+    "not_to_confuse_with": ["rice_brown_planthopper"],
+    "check_today": ["Inspect emerging panicles.", "Look for swollen balls replacing grains.", "Check whether affected panicles are scattered or clustered."],
+    "safe_actions": ["Remove affected panicles carefully.", "Avoid saving contaminated grain as seed.", "Manage crop residues after harvest.", "Seek confirmation if symptoms are unclear."],
+    "avoid": ["Do not mix visibly affected panicles with healthy seed."],
+    "escalate_when": "Several panicles show smut balls or grain quality is affected.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Sixth Dean's Committee Report – Rice diseases",
+      "url": "https://icar.gov.in/sites/default/files/2026-06/SIXTH%20DEANS%20COMMITTEE%20VOL%201%20FINAL%207-3-2026.pdf"
+    }
+  },
+  {
+    "id": "rice_brown_planthopper",
+    "crop": "rice",
+    "name_en": "Brown planthopper",
+    "name_hi": "धान का भूरा फुदका",
+    "category": "pest",
+    "season": "kharif",
+    "stages": ["tillering", "stem_extension", "heading"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["brown planthopper", "hopper burn", "brown insects"],
+    "keywords_hi": ["भूरा फुदका", "धान का कीड़ा", "tane ke paas keeda", "फसल झुलस गई"],
+    "look_for": "Small brown insects gather near the plant base and suck sap; severe patches dry in a hopper-burn pattern.",
+    "not_to_confuse_with": ["rice_waterlogging", "rice_nitrogen_deficiency"],
+    "check_today": ["Tap rice plants gently over a tray.", "Inspect the lower stems.", "Look for brown insects and dry circular patches."],
+    "safe_actions": ["Avoid excessive nitrogen.", "Maintain suitable water management.", "Protect spiders and other natural enemies.", "Seek KVK advice promptly."],
+    "avoid": ["Do not use broad insecticides that kill natural enemies without diagnosis."],
+    "escalate_when": "Large brown patches develop or insects are abundant at the plant base.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR – Rice crop protection research",
+      "url": "https://icar.gov.in/"
+    }
+  },
+  {
+    "id": "rice_yellow_stem_borer",
+    "crop": "rice",
+    "name_en": "Yellow stem borer",
+    "name_hi": "धान का पीला तना छेदक",
+    "category": "pest",
+    "season": "kharif",
+    "stages": ["seedling", "tillering", "heading"],
+    "symptom_ids": ["wilting", "grain_or_ear_problem"],
+    "keywords_en": ["yellow stem borer", "dead heart", "white ear"],
+    "keywords_hi": ["पीला तना छेदक", "बीच का पत्ता सूखना", "सफेद बाली", "dhan ka tana keeda"],
+    "look_for": "Larvae bore into stems, causing dead hearts during vegetative growth or white empty panicles at heading.",
+    "not_to_confuse_with": ["rice_brown_planthopper", "rice_sheath_blight"],
+    "check_today": ["Check dead central shoots.", "Inspect stems for holes and frass.", "Look for white empty panicles."],
+    "safe_actions": ["Remove affected shoots where practical.", "Destroy stubbles and infested residues after harvest.", "Use locally recommended crop monitoring and IPM.", "Seek KVK advice."],
+    "avoid": ["Do not assume every white panicle is caused by stem borer."],
+    "escalate_when": "Dead hearts or white ears appear in increasing numbers.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR%20En-Kharif%20Agro-Advisories%20for%20Farmers%202025.pdf"
+    }
+  },
+  {
+    "id": "rice_zinc_deficiency",
+    "crop": "rice",
+    "name_en": "Zinc deficiency and Khaira-like symptoms",
+    "name_hi": "धान में जिंक की कमी या खैरा रोग",
+    "category": "nutrient",
+    "season": "kharif",
+    "stages": ["seedling", "tillering"],
+    "symptom_ids": ["yellow_leaves", "leaf_spots", "stunted_growth"],
+    "keywords_en": ["zinc deficiency", "Khaira", "rusty leaves"],
+    "keywords_hi": ["खैरा रोग", "जिंक की कमी", "patta peela bhura", "dhan bauna"],
+    "look_for": "Older rice leaves develop pale interveinal spots that may turn rusty brown; plants remain stunted.",
+    "not_to_confuse_with": ["rice_bacterial_leaf_blight", "rice_nitrogen_deficiency"],
+    "check_today": ["Inspect older leaves.", "Look for rusty brown patches.", "Review field soil and nutrient history."],
+    "safe_actions": ["Arrange soil testing.", "Use locally recommended zinc correction based on test results.", "Maintain suitable field water management.", "Consult KVK."],
+    "avoid": ["Do not diagnose solely from yellow leaves."],
+    "escalate_when": "Rusty symptoms spread and rice remains stunted despite suitable water.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Scientists provide tips for Correcting Micronutrient Deficiencies in Paddy",
+      "url": "https://icar.gov.in/en/node/2755"
+    }
+  },
+  {
+    "id": "rice_submergence_stress",
+    "crop": "rice",
+    "name_en": "Submergence stress",
+    "name_hi": "धान में बाढ़ के कारण डूबने का तनाव",
+    "category": "flood_related",
+    "season": "kharif",
+    "stages": ["seedling", "tillering", "stem_extension", "heading"],
+    "symptom_ids": ["flooded_field", "yellow_leaves", "wilting", "stunted_growth"],
+    "keywords_en": ["submergence", "flood damage", "rice underwater"],
+    "keywords_hi": ["धान डूब गया", "खेत में बाढ़", "pani bhar gaya", "dhan mar gaya"],
+    "look_for": "Prolonged complete submergence reduces oxygen and light, causing yellowing, decay and plant death.",
+    "not_to_confuse_with": ["rice_bacterial_leaf_blight", "rice_zinc_deficiency"],
+    "check_today": ["Record water depth and duration.", "Check whether growing tips remain alive.", "Inspect plants after water recedes."],
+    "safe_actions": ["Drain excess water when a safe outlet exists.", "Record flooded area and duration.", "Remove floating debris carefully.", "Assess surviving plants before replanting.", "Contact KVK for recovery planning."],
+    "avoid": ["Do not immediately declare all submerged plants dead.", "Do not apply fertilizer while the field remains flooded."],
+    "escalate_when": "Water remains for several days, plants rot, or large areas fail to recover.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Agricultural Resilience in Flood-prone Areas through Post-flood Crop Management and IBFI",
+      "url": "https://www.icar.gov.in/hi/node/5304"
+    }
+  },
+  {
+    "id": "rice_swarming_caterpillar",
+    "crop": "rice",
+    "name_en": "Swarming caterpillar after flood",
+    "name_hi": "बाढ़ के बाद धान में झुंड वाला इल्ली कीड़ा",
+    "category": "pest",
+    "season": "kharif",
+    "stages": ["seedling", "tillering", "vegetative"],
+    "symptom_ids": ["holes_or_insects", "yellow_leaves"],
+    "keywords_en": ["swarming caterpillar", "mass caterpillars", "defoliation"],
+    "keywords_hi": ["झुंड में इल्ली", "patta khaya hua", "dhan mein keeda", "पत्तियाँ साफ खा गया"],
+    "look_for": "Caterpillars may feed together and rapidly strip leaves, leaving plants severely defoliated.",
+    "not_to_confuse_with": ["rice_yellow_stem_borer", "rice_brown_planthopper"],
+    "check_today": ["Inspect field edges and bunds.", "Look for groups of caterpillars.", "Check for fresh leaf feeding."],
+    "safe_actions": ["Collect and destroy caterpillars where safe.", "Remove alternate grassy hosts around bunds where practical.", "Monitor nearby fields.", "Inform KVK quickly if an outbreak is spreading."],
+    "avoid": ["Do not touch unknown hairy caterpillars with bare hands."],
+    "escalate_when": "Large groups move through the field or substantial leaf area disappears quickly.",
+    "urgency": "call_expert",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR – Agricultural resilience in flood-prone areas",
+      "url": "https://www.icar.gov.in/hi/node/5304"
+    }
+  },
+  {
+    "id": "flood_crop_death",
+    "crop": "multiple_crops",
+    "name_en": "Flood damage and plant survival assessment",
+    "name_hi": "बाढ़ के बाद फसल के जीवित या मृत होने की जाँच",
+    "category": "flood_related",
+    "season": "kharif",
+    "stages": ["post_flood", "recovery"],
+    "symptom_ids": ["flooded_field", "wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["flood crop loss", "surviving plants", "dead plants"],
+    "keywords_hi": ["बाढ़ में फसल डूब गई", "paudha bacha hai", "फसल मर गई", "pani utar gaya"],
+    "look_for": "Living plants may retain firm green growing points and new growth; dead plants remain soft, rotten or completely dry.",
+    "not_to_confuse_with": ["flood_nutrient_loss", "flood_waterlogging"],
+    "check_today": ["Inspect growing points and roots.", "Mark living and dead patches separately.", "Record water depth and duration."],
+    "safe_actions": ["Wait for water recession where necessary.", "Separate surviving patches from dead patches.", "Remove rotten plants where practical.", "Take field photographs and record damage.", "Ask KVK about gap filling or alternate crops."],
+    "avoid": ["Do not replant the entire field before checking surviving plants."],
+    "escalate_when": "Large areas have no new growth or survival is uneven and uncertain.",
+    "urgency": "call_expert",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "Agricultural Resilience in Flood-prone Areas through Post-flood Crop Management and IBFI",
+      "url": "https://www.icar.gov.in/hi/node/5304"
+    }
+  },
+  {
+    "id": "flood_waterlogging",
+    "crop": "multiple_crops",
+    "name_en": "Post-flood waterlogging",
+    "name_hi": "बाढ़ के बाद खेत में जलभराव",
+    "category": "flood_related",
+    "season": "kharif",
+    "stages": ["post_flood", "recovery"],
+    "symptom_ids": ["flooded_field", "yellow_leaves", "wilting"],
+    "keywords_en": ["standing water", "waterlogged roots", "poor drainage"],
+    "keywords_hi": ["पानी भरा हुआ", "खेत सूख नहीं रहा", "jad sadna", "पौधा पीला"],
+    "look_for": "Soil remains saturated after floodwater recedes, causing weak roots, yellowing and wilting.",
+    "not_to_confuse_with": ["flood_crop_death", "rice_zinc_deficiency", "drought_stress"],
+    "check_today": ["Check whether water is standing or soil is merely moist.", "Inspect roots for decay.", "Check drainage outlets."],
+    "safe_actions": ["Open safe drainage channels.", "Remove blockages from outlets.", "Avoid machinery on soft soil.", "Wait for suitable soil conditions before field operations."],
+    "avoid": ["Do not irrigate an already saturated field.", "Do not apply fertilizer before assessing drainage."],
+    "escalate_when": "Water remains trapped or crop roots continue rotting.",
+    "urgency": "act_today",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR-MGIFRI: Training on Crop Management in Flood-Affected Diara and Chaur Lands",
+      "url": "https://www.icar.gov.in/index.php/en/training-crop-management-flood-affected-diara-and-chaur-lands-icar-mgifri-motihari-bihar"
+    }
+  },
+  {
+    "id": "flood_nutrient_loss",
+    "crop": "multiple_crops",
+    "name_en": "Flood-related nutrient loss",
+    "name_hi": "बाढ़ से मिट्टी के पोषक तत्वों की कमी",
+    "category": "flood_related",
+    "season": "kharif",
+    "stages": ["post_flood", "recovery"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["nutrient loss", "soil fertility loss", "pale crop"],
+    "keywords_hi": ["खाद बह गई", "मिट्टी की ताकत कम", "patta peela", "बाढ़ के बाद फसल कमजोर"],
+    "look_for": "Flooding and runoff can remove nutrients or change their availability, causing uneven crop growth.",
+    "not_to_confuse_with": ["flood_waterlogging", "rice_zinc_deficiency", "nitrogen_deficiency"],
+    "check_today": ["Inspect soil and crop growth.", "Check whether silt or sand deposits remain.", "Review fertilizer applied before flooding."],
+    "safe_actions": ["Drain water first.", "Remove harmful sand deposits where practical.", "Arrange soil testing.", "Restore balanced nutrients according to crop and soil results."],
+    "avoid": ["Do not automatically replace all fertilizer lost in a flood.", "Do not apply fertilizer to saturated soil."],
+    "escalate_when": "Crop remains pale and weak after drainage or soil has major deposits or erosion.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR-MGIFRI: Soil Health Awareness Programme for Flood-Affected Areas",
+      "url": "https://www.icar.gov.in/en/icar-mgifri-motihari-organizes-soil-health-awareness-programme-climate-resilient-farming-flood"
+    }
+  },
+  {
+    "id": "flood_post_flood_weeds",
+    "crop": "multiple_crops",
+    "name_en": "Post-flood weed outbreak",
+    "name_hi": "बाढ़ के बाद खेत में खरपतवार बढ़ना",
+    "category": "flood_related",
+    "season": "kharif",
+    "stages": ["post_flood", "recovery", "establishment"],
+    "symptom_ids": ["stunted_growth"],
+    "keywords_en": ["weed flush", "grass weeds", "field full of weeds"],
+    "keywords_hi": ["खरपतवार", "घास उग गई", "khet mein jhaad", "फसल से ज्यादा घास"],
+    "look_for": "New weed growth may compete with recovering crops for light, nutrients and water.",
+    "not_to_confuse_with": ["flood_crop_death"],
+    "check_today": ["Identify major weeds.", "Check crop and weed growth stages.", "Inspect low-lying patches."],
+    "safe_actions": ["Remove weeds manually where practical.", "Clean field bunds and channels.", "Use timely interculture when soil is workable.", "Ask KVK to identify difficult weeds."],
+    "avoid": ["Do not use an unknown herbicide on recovering crops."],
+    "escalate_when": "Weeds cover young crops or are difficult to identify.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR-MGIFRI: Training on Crop Management in Flood-Affected Diara and Chaur Lands",
+      "url": "https://www.icar.gov.in/index.php/en/training-crop-management-flood-affected-diara-and-chaur-lands-icar-mgifri-motihari-bihar"
+    }
+  },
+  {
+    "id": "nitrogen_deficiency",
+    "crop": "multiple_crops",
+    "name_en": "Nitrogen deficiency",
+    "name_hi": "नाइट्रोजन की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "tillering"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["nitrogen shortage", "pale plants", "slow growth"],
+    "keywords_hi": ["नाइट्रोजन कम", "patta peela", "paudha kamzor", "खाद की कमी"],
+    "look_for": "Older leaves usually become uniformly pale yellow first, with reduced plant growth.",
+    "not_to_confuse_with": ["zinc_deficiency", "potassium_deficiency", "waterlogging"],
+    "check_today": ["Compare old and young leaves.", "Check fertilizer history.", "Inspect roots and soil moisture."],
+    "safe_actions": ["Test soil if possible.", "Check whether fertilizer distribution was uniform.", "Use balanced nutrition based on crop recommendations."],
+    "avoid": ["Do not add extra nitrogen without diagnosis."],
+    "escalate_when": "Yellowing is widespread or crop growth remains weak.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR Kheti – February 2026",
+      "url": "https://icar.gov.in/sites/default/files/2026-02/Kheti_February_2026%20FINAL%20PRINT%20FILE.pdf"
+    }
+  },
+  {
+    "id": "phosphorus_deficiency",
+    "crop": "multiple_crops",
+    "name_en": "Phosphorus deficiency",
+    "name_hi": "फास्फोरस की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative"],
+    "symptom_ids": ["stunted_growth", "yellow_leaves"],
+    "keywords_en": ["phosphorus deficiency", "purple leaves", "poor roots"],
+    "keywords_hi": ["फास्फोरस कम", "पत्ता बैंगनी", "जड़ कम", "बढ़वार धीमी"],
+    "look_for": "Slow early growth, weak roots and sometimes dark green or purple leaf colour may occur.",
+    "not_to_confuse_with": ["nitrogen_deficiency", "waterlogging", "cold_stress"],
+    "check_today": ["Inspect young plants.", "Check root growth.", "Review soil test and soil temperature."],
+    "safe_actions": ["Arrange soil testing.", "Check soil moisture and drainage.", "Use balanced basal nutrition based on local recommendations."],
+    "avoid": ["Do not diagnose phosphorus shortage from purple colour alone."],
+    "escalate_when": "Growth remains poor despite suitable moisture and temperature.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR – Bihar agricultural constraints and soil management",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "potassium_deficiency",
+    "crop": "multiple_crops",
+    "name_en": "Potassium deficiency",
+    "name_hi": "पोटाश की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["vegetative", "flowering", "grain_filling"],
+    "symptom_ids": ["yellow_leaves", "leaf_spots"],
+    "keywords_en": ["potassium deficiency", "leaf edge burn", "brown leaf tips"],
+    "keywords_hi": ["पोटाश कम", "patti ka kinara jalna", "patta bhura", "किनारे पीले"],
+    "look_for": "Older leaves may show yellowing and browning along edges and tips.",
+    "not_to_confuse_with": ["nitrogen_deficiency", "drought_stress", "potato_early_blight"],
+    "check_today": ["Inspect older leaf margins.", "Check soil moisture.", "Review soil test and fertilizer history."],
+    "safe_actions": ["Arrange soil testing.", "Maintain suitable moisture.", "Use balanced nutrition according to crop need."],
+    "avoid": ["Do not treat all leaf-edge burning as potassium deficiency."],
+    "escalate_when": "Leaf-edge injury spreads or fruit and grain development is affected.",
+    "urgency": "watch",
+    "evidence_level": "needs_validation",
+    "source": {
+      "title": "ICAR Kheti – February 2026",
+      "url": "https://icar.gov.in/sites/default/files/2026-02/Kheti_February_2026%20FINAL%20PRINT%20FILE.pdf"
+    }
+  },
+  {
+    "id": "zinc_deficiency",
+    "crop": "multiple_crops",
+    "name_en": "Zinc deficiency",
+    "name_hi": "जिंक की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "tillering"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["zinc shortage", "small leaves", "interveinal chlorosis"],
+    "keywords_hi": ["जिंक कम", "chhoti patti", "nas hari patti peeli", "पौधा बौना"],
+    "look_for": "Young leaves may become small with yellow areas between green veins and shortened internodes.",
+    "not_to_confuse_with": ["nitrogen_deficiency", "iron_deficiency"],
+    "check_today": ["Inspect young leaves.", "Check whether veins remain green.", "Review soil test."],
+    "safe_actions": ["Get soil tested.", "Use crop-specific correction recommended by KVK.", "Maintain balanced nutrition."],
+    "avoid": ["Do not apply micronutrients blindly."],
+    "escalate_when": "Symptoms spread into new growth or crop remains stunted.",
+    "urgency": "watch",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR Kheti – February 2026",
+      "url": "https://icar.gov.in/sites/default/files/2026-02/Kheti_February_2026%20FINAL%20PRINT%20FILE.pdf"
+    }
+  },
+  {
+    "id": "sulphur_deficiency",
+    "crop": "multiple_crops",
+    "name_en": "Sulphur deficiency",
+    "name_hi": "गंधक की कमी",
+    "category": "nutrient",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "flowering"],
+    "symptom_ids": ["yellow_leaves", "stunted_growth"],
+    "keywords_en": ["sulphur deficiency", "young leaves yellow", "poor mustard growth"],
+    "keywords_hi": ["गंधक कम", "नई पत्ती पीली", "सरसों में कमी", "फसल कमजोर"],
+    "look_for": "Young leaves may become pale yellow and plants may grow slowly; symptoms can resemble nitrogen shortage.",
+    "not_to_confuse_with": ["nitrogen_deficiency", "zinc_deficiency"],
+    "check_today": ["Compare young and old leaves.", "Check soil history.", "Review mustard and pulse nutrient needs."],
+    "safe_actions": ["Arrange soil testing.", "Use balanced fertilizer based on soil results.", "Ask KVK about crop-specific sulphur needs."],
+    "avoid": ["Do not use leaf colour alone to decide sulphur application."],
+    "escalate_when": "Yellowing continues in young growth or yield formation is affected.",
+    "urgency": "watch",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "Bihar – ICAR: Soil nutrient constraints",
+      "url": "https://www.icar.gov.in/en/node/17260"
+    }
+  },
+  {
+    "id": "drought_stress",
+    "crop": "multiple_crops",
+    "name_en": "Drought and moisture stress",
+    "name_hi": "पानी की कमी से फसल तनाव",
+    "category": "water_stress",
+    "season": "rabi",
+    "stages": ["seedling", "vegetative", "flowering", "grain_filling"],
+    "symptom_ids": ["wilting", "yellow_leaves", "stunted_growth"],
+    "keywords_en": ["drought stress", "dry soil", "plant wilting"],
+    "keywords_hi": ["पानी की कमी", "khet sookh gaya", "paudha murjha gaya", "पत्ती लटक गई"],
+    "look_for": "Dry soil, drooping leaves and poor growth occur when plant water demand exceeds available soil moisture.",
+    "not_to_confuse_with": ["waterlogging", "fusarium_wilt", "bacterial_wilt"],
+    "check_today": ["Check moisture below the soil surface.", "Inspect plants during cool hours.", "Review recent rainfall and irrigation."],
+    "safe_actions": ["Irrigate when soil moisture and crop stage require it.", "Reduce avoidable water loss.", "Use suitable mulching in vegetables where practical."],
+    "avoid": ["Do not irrigate solely from leaf drooping during hot afternoons."],
+    "escalate_when": "Plants remain wilted during cool hours or flowering and grain formation are affected.",
+    "urgency": "act_today",
+    "evidence_level": "documented_other",
+    "source": {
+      "title": "ICAR-MGIFRI: Climate-resilient farming strategies for flood-prone ecosystems",
+      "url": "https://www.icar.gov.in/en/icar-mgifri-motihari-promotes-climate-resilient-farming-strategies-flood-prone-diara-and-chaur"
+    }
+  },
+  {
+    "id": "waterlogging_stress",
+    "crop": "multiple_crops",
+    "name_en": "General waterlogging stress",
+    "name_hi": "खेत में अधिक पानी भरने से फसल तनाव",
+    "category": "water_stress",
+    "season": "rabi",
+    "stages": ["germination", "seedling", "vegetative", "flowering"],
+    "symptom_ids": ["flooded_field", "yellow_leaves", "wilting"],
+    "keywords_en": ["waterlogged field", "soggy soil", "root suffocation"],
+    "keywords_hi": ["जलभराव", "pani jama", "jad sadna", "पौधा पीला"],
+    "look_for": "Saturated soil and standing water reduce root oxygen and cause yellowing, wilting and root decay.",
+    "not_to_confuse_with": ["drought_stress", "nitrogen_deficiency", "bacterial_wilt"],
+    "check_today": ["Check for standing water.", "Inspect roots for softness.", "Compare affected low spots with raised parts."],
+    "safe_actions": ["Improve drainage.", "Avoid unnecessary irrigation.", "Keep drainage channels clear.", "Wait for soil to become workable."],
+    "avoid": ["Do not add water to already saturated soil.", "Do not walk or operate heavy equipment on unstable ground."],
+    "escalate_when": "Water remains trapped or plant death continues after drainage.",
+    "urgency": "act_today",
+    "evidence_level": "documented_icar",
+    "source": {
+      "title": "ICAR-MGIFRI: Training on Crop Management in Flood-Affected Diara and Chaur Lands",
+      "url": "https://www.icar.gov.in/index.php/en/training-crop-management-flood-affected-diara-and-chaur-lands-icar-mgifri-motihari-bihar"
+    }
   }
 ]
