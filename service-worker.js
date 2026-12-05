@@ -1,4 +1,4 @@
-const CACHE_NAME = "bihar-crop-helper-v5";
+const CACHE_NAME = "bihar-crop-helper-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
