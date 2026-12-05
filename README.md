@@ -64,11 +64,11 @@ For a static-only preview, run `python -m http.server 8080` from the project dir
 
 `netlify.toml` configures the project root as the publish directory and `netlify/functions` as the functions directory; no build step is required. Connect the repository to Netlify, set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in the site's environment-variable settings, then deploy. Keep the key server-side.
 
-This workspace has not yet been connected to a public GitHub repository or a Netlify site. Add the public repository and deployed URL here after publishing.
+Source repository: [github.com/sauravk00417-hub/CropSarthi](https://github.com/sauravk00417-hub/CropSarthi). A Netlify site has not been created; after setting it up from the dashboard, add its deployed URL here.
 
 ## Screenshots
 
-The app was checked in the integrated browser at phone and desktop widths, but screenshot files were not available to save into this workspace. Add committed captures such as `screenshots/phone.png` and `screenshots/desktop.png` after connecting the public deployment; do not use mockups as screenshots.
+The app was checked in the integrated browser at phone and desktop widths, but screenshot files were not available to save into this workspace. Add committed captures such as `screenshots/phone.png` and `screenshots/desktop.png` after creating the Netlify site; do not use mockups as screenshots.
 
 ## LinkedIn draft
 
